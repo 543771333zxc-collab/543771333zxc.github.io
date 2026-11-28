@@ -1,0 +1,3227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f9f3e6">
+<title>测测你的灵魂对应哪位中国历史人物</title>
+<meta name="description" content="40 道生活化选择题，测出你的灵魂对应哪位中国历史人物。谋士、帝王、文人、侠客、诗人、将领、隐士，共 21 位古人等你认领。">
+<style>/* ============ 基础与主题 ============ */
+:root {
+  --paper: #f9f3e6;
+  --paper-2: #f4e8d2;
+  --paper-3: #ecddc2;
+  --card: rgba(255, 252, 245, 0.78);
+  --card-strong: rgba(255, 252, 245, 0.94);
+  --ink: #3d2f23;
+  --ink-2: #574532;
+  --ink-3: #7c6751;
+  --ink-4: #a08a70;
+  --gold: #a5762e;
+  --gold-bright: #c9a25a;
+  --gold-line: rgba(160, 120, 70, 0.24);
+  --cinnabar: #b94b32;
+  --cinnabar-bright: #cd5f43;
+  --jade: #7f9a83;
+  --line: rgba(160, 120, 70, 0.22);
+  --line-strong: rgba(160, 120, 70, 0.36);
+  --shadow-sm: 0 6px 18px rgba(120, 85, 45, 0.07);
+  --shadow-md: 0 18px 40px rgba(120, 85, 45, 0.11);
+  --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
+  --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+button { font: inherit; color: inherit; }
+
+::selection { background: rgba(185, 75, 50, 0.20); color: var(--ink); }
+
+:focus-visible {
+  outline: 2px solid var(--cinnabar);
+  outline-offset: 3px;
+}
+
+.app { position: relative; min-height: 100vh; isolation: isolate; }
+
+/* ============ 背景氛围：暖宣纸 ============ */
+.bg-veil {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  background:
+    radial-gradient(120% 80% at 50% -10%, rgba(255, 214, 160, 0.50), transparent 55%),
+    radial-gradient(90% 60% at 100% 100%, rgba(196, 110, 80, 0.08), transparent 60%),
+    radial-gradient(70% 50% at 0% 30%, rgba(202, 170, 108, 0.11), transparent 60%),
+    linear-gradient(180deg, #fefbf4 0%, #f9f0df 55%, #f3e7d3 100%);
+}
+
+.bg-veil::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.24;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(120, 85, 45, 0.012) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.18) 0 1px, transparent 1px 4px);
+  pointer-events: none;
+}
+
+.bg-glow {
+  position: fixed;
+  z-index: -2;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.glow-a {
+  width: 42vw;
+  height: 42vw;
+  min-width: 280px;
+  min-height: 280px;
+  left: -12vw;
+  top: 8vh;
+  background: radial-gradient(circle, rgba(214, 130, 90, 0.15), transparent 65%);
+}
+
+.glow-b {
+  width: 48vw;
+  height: 48vw;
+  min-width: 300px;
+  min-height: 300px;
+  right: -16vw;
+  bottom: -8vh;
+  background: radial-gradient(circle, rgba(201, 162, 90, 0.18), transparent 65%);
+}
+
+.bg-side-text {
+  position: fixed;
+  top: 50%;
+  z-index: -1;
+  transform: translateY(-50%);
+  writing-mode: vertical-rl;
+  font-family: var(--serif);
+  font-size: 12px;
+  letter-spacing: 0.34em;
+  color: rgba(150, 110, 65, 0.22);
+  user-select: none;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.bg-side-text.left { left: clamp(12px, 3.4vw, 46px); }
+.bg-side-text.right { right: clamp(12px, 3.4vw, 46px); text-align: right; }
+
+/* ============ 页面切换 ============ */
+.screen { display: none; }
+
+.screen.is-active {
+  display: block;
+  animation: screenIn 0.55s var(--ease) both;
+}
+
+.screen-home.is-active {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100dvh;
+  flex-direction: column;
+}
+
+@keyframes screenIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes stampIn {
+  0% { opacity: 0; transform: scale(1.6) rotate(-14deg); }
+  55% { opacity: 1; transform: scale(0.94) rotate(-4deg); }
+  75% { transform: scale(1.04) rotate(-4deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-4deg); }
+}
+
+@keyframes optionIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translate(-50%, 12px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.reveal {
+  opacity: 0;
+  animation: riseIn 0.8s var(--ease) forwards;
+  animation-delay: calc(var(--d, 0) * 90ms + 120ms);
+}
+
+[data-delay="1"] { --d: 1; }
+[data-delay="2"] { --d: 2; }
+[data-delay="3"] { --d: 3; }
+[data-delay="4"] { --d: 4; }
+[data-delay="5"] { --d: 5; }
+[data-delay="6"] { --d: 6; }
+
+/* ============ 首页 ============ */
+.screen-home {
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  padding: max(48px, env(safe-area-inset-top)) 24px 28px;
+}
+
+.home-inner {
+  width: 100%;
+  max-width: 680px;
+  margin: auto;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 22px;
+  font-size: 11px;
+  letter-spacing: 0.42em;
+  color: var(--gold);
+  text-indent: 0.42em;
+}
+
+.home-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(2.7rem, 9.6vw, 4.9rem);
+  line-height: 1.12;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.title-accent {
+  position: relative;
+  color: var(--cinnabar);
+  text-shadow: 0 2px 26px rgba(185, 75, 50, 0.14);
+}
+
+.title-accent::after {
+  content: "";
+  position: absolute;
+  left: 2%;
+  right: 2%;
+  bottom: 0.08em;
+  height: 0.09em;
+  background: linear-gradient(90deg, transparent, rgba(169, 122, 47, 0.55), transparent);
+  opacity: 0.75;
+}
+
+.home-sub {
+  margin: 20px 0 0;
+  font-size: clamp(0.8rem, 2.8vw, 0.94rem);
+  letter-spacing: 0.12em;
+  color: var(--ink-3);
+}
+
+.seal-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 34px 0 30px;
+}
+
+.seal {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  flex: none;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.22), transparent 42%),
+    var(--cinnabar);
+  color: #fff8ec;
+  font-family: var(--serif);
+  font-size: 30px;
+  line-height: 1;
+  border-radius: 4px;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 248, 236, 0.42),
+    inset 0 0 16px rgba(120, 30, 15, 0.22),
+    0 10px 24px rgba(150, 70, 45, 0.22);
+  transform: rotate(-4deg);
+}
+
+.seal-hero {
+  width: 76px;
+  height: 76px;
+  font-size: 38px;
+  animation: stampIn 0.9s var(--ease) both;
+  animation-delay: 0.35s;
+}
+
+.seal-note {
+  text-align: left;
+  font-family: var(--serif);
+  font-size: 12px;
+  line-height: 1.9;
+  letter-spacing: 0.2em;
+  color: var(--ink-4);
+}
+
+.home-actions { display: flex; flex-direction: column; align-items: center; }
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 0 34px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  transition: transform 0.22s var(--ease), background 0.22s, border-color 0.22s, box-shadow 0.22s, color 0.22s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:active { transform: scale(0.97); }
+
+.btn-primary {
+  background: linear-gradient(180deg, var(--cinnabar-bright), var(--cinnabar));
+  color: #fff8ec;
+  border-color: rgba(150, 60, 38, 0.20);
+  box-shadow:
+    0 12px 28px rgba(185, 75, 50, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(180deg, #d96a4d, #c2543a);
+  box-shadow: 0 16px 36px rgba(185, 75, 50, 0.28);
+  transform: translateY(-1px);
+}
+
+.btn-arrow { font-family: var(--sans); font-size: 17px; transition: transform 0.22s var(--ease); }
+.btn-primary:hover .btn-arrow { transform: translateX(3px); }
+#btn-share:hover .btn-arrow { transform: translateY(3px); }
+
+.btn-ghost {
+  background: rgba(255, 252, 245, 0.55);
+  border-color: var(--line-strong);
+  color: var(--ink-2);
+}
+
+.btn-ghost:hover {
+  border-color: rgba(185, 75, 50, 0.45);
+  color: var(--cinnabar);
+  background: rgba(255, 252, 245, 0.9);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-text {
+  min-height: 44px;
+  padding: 0 18px;
+  background: none;
+  border: 0;
+  color: var(--ink-4);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-color: rgba(160, 120, 70, 0.35);
+}
+
+.btn-text:hover { color: var(--ink-2); }
+
+.home-meta {
+  margin: 16px 0 0;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--ink-4);
+}
+
+.type-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 38px;
+}
+
+.type-chips span {
+  padding: 4px 12px;
+  border: 1px solid rgba(160, 120, 70, 0.24);
+  border-radius: 999px;
+  background: rgba(255, 252, 245, 0.45);
+  font-family: var(--serif);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-indent: 0.18em;
+  color: var(--ink-3);
+}
+
+.home-foot {
+  margin-top: auto;
+  padding-top: 36px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--ink-4);
+  text-align: center;
+}
+
+/* ============ 答题页 ============ */
+.screen-quiz {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: max(18px, env(safe-area-inset-top)) clamp(18px, 5vw, 40px) max(24px, env(safe-area-inset-bottom));
+}
+
+.quiz-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.ghost-btn {
+  padding: 10px 4px;
+  border: 0;
+  background: none;
+  color: var(--ink-3);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.ghost-btn:hover { color: var(--cinnabar); }
+
+.quiz-count {
+  font-family: var(--serif);
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+
+.quiz-count i { margin: 0 3px; color: var(--ink-4); font-style: normal; font-size: 12px; }
+
+.progress-track {
+  max-width: 760px;
+  height: 2px;
+  margin: 14px auto 0;
+  background: rgba(160, 120, 70, 0.18);
+  overflow: hidden;
+}
+
+.progress-bar {
+  width: 2.5%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--cinnabar), var(--gold-bright));
+  box-shadow: 0 0 10px rgba(185, 75, 50, 0.20);
+  transition: width 0.45s var(--ease);
+}
+
+.quiz-main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding-top: clamp(34px, 8vh, 74px);
+}
+
+.question-card { animation: screenIn 0.45s var(--ease) both; }
+.question-card.is-leaving { animation: none; opacity: 0; transform: translateY(10px); transition: opacity 0.22s, transform 0.22s; }
+
+.q-kicker {
+  margin: 0 0 14px;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+}
+
+.q-title {
+  margin: 0 0 30px;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(1.42rem, 5.2vw, 2rem);
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.options { display: grid; gap: 12px; }
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 62px;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgba(255, 252, 245, 0.66);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  opacity: 0;
+  box-shadow: 0 2px 0 rgba(160, 120, 70, 0.04);
+  animation: optionIn 0.45s var(--ease) forwards;
+  animation-delay: calc(var(--i, 0) * 55ms + 80ms);
+  transition: border-color 0.2s, background 0.2s, transform 0.2s var(--ease), box-shadow 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.option:hover {
+  border-color: rgba(185, 75, 50, 0.40);
+  background: rgba(255, 251, 242, 0.96);
+  box-shadow: 0 10px 24px rgba(150, 105, 60, 0.11);
+  transform: translateY(-2px);
+}
+
+.option.is-selected {
+  border-color: var(--cinnabar);
+  background: linear-gradient(180deg, rgba(185, 75, 50, 0.13), rgba(185, 75, 50, 0.05));
+  box-shadow: 0 0 0 1px rgba(185, 75, 50, 0.25), 0 12px 26px rgba(150, 80, 50, 0.13);
+}
+
+.option.is-selected .opt-key {
+  border-color: var(--cinnabar);
+  background: var(--cinnabar);
+  color: #fff8ec;
+}
+
+.opt-key {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-family: var(--serif);
+  font-size: 13px;
+  color: var(--gold);
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.opt-text { font-size: 15px; line-height: 1.6; }
+
+.quiz-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 28px;
+  min-height: 40px;
+}
+
+.quiz-hint { margin: 0; font-size: 12px; letter-spacing: 0.08em; color: var(--ink-4); }
+
+.text-btn {
+  padding: 8px 2px;
+  border: 0;
+  background: none;
+  color: var(--ink-3);
+  font-size: 13px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--line);
+}
+
+.text-btn:hover { color: var(--cinnabar); border-color: rgba(185, 75, 50, 0.4); }
+
+/* ============ 结果页 ============ */
+.screen-result { padding: max(40px, env(safe-area-inset-top)) 20px max(64px, env(safe-area-inset-bottom)); }
+
+.result-wrap {
+  max-width: 880px;
+  margin: 0 auto;
+  animation: fadeIn 0.5s var(--ease) both;
+}
+
+.result-head { text-align: center; }
+
+.result-eyebrow {
+  margin: 0 0 14px;
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  color: var(--gold);
+  text-indent: 0.32em;
+}
+
+.sim-ring {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 2px;
+  min-width: 128px;
+  padding: 10px 26px;
+  border: 1px solid rgba(169, 122, 47, 0.30);
+  border-radius: 999px;
+  background: rgba(255, 252, 245, 0.72);
+  box-shadow: var(--shadow-sm);
+  font-family: var(--serif);
+  color: var(--ink);
+}
+
+.sim-ring span { font-size: 30px; line-height: 1; letter-spacing: 0.04em; color: var(--cinnabar); }
+.sim-ring i { font-style: normal; font-size: 13px; color: var(--ink-4); }
+
+.result-footnote { margin: 12px 0 0; font-size: 11px; letter-spacing: 0.06em; color: var(--ink-4); }
+
+.result-hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(18px, 4vw, 38px);
+  margin: clamp(30px, 6vh, 52px) 0 0;
+}
+
+.pixel-portrait {
+  position: relative;
+  width: clamp(132px, 30vw, 168px);
+  aspect-ratio: 20 / 24;
+  flex: none;
+  padding: 9px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background:
+    radial-gradient(circle, rgba(160, 120, 70, 0.13) 1.2px, transparent 1.4px) 0 0 / 9px 9px,
+    rgba(255, 252, 245, 0.75);
+  box-shadow: var(--shadow-sm);
+}
+
+.pixel-portrait svg { display: block; width: 100%; height: 100%; }
+
+.pixel-seal {
+  position: absolute;
+  right: -11px;
+  bottom: -11px;
+  width: 52px;
+  height: 52px;
+  font-size: 24px;
+  border-radius: 4px;
+}
+
+.result-seal {
+  animation: stampIn 0.85s var(--ease) both;
+}
+
+.result-heading { text-align: left; }
+
+.result-type {
+  margin: 0 0 6px;
+  font-size: 12px;
+  letter-spacing: 0.26em;
+  color: var(--gold);
+}
+
+.result-name {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(2.9rem, 11vw, 5rem);
+  line-height: 1.05;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+
+.result-alias {
+  margin: 8px 0 0;
+  font-family: var(--serif);
+  font-size: 13px;
+  letter-spacing: 0.24em;
+  color: var(--ink-4);
+}
+
+.result-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.result-tags span {
+  padding: 5px 14px;
+  border: 1px solid rgba(160, 120, 70, 0.26);
+  border-radius: 999px;
+  font-family: var(--serif);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--ink-2);
+  background: rgba(255, 252, 245, 0.60);
+}
+
+.result-quote {
+  position: relative;
+  margin: clamp(30px, 5vh, 44px) auto 0;
+  max-width: 680px;
+  padding: 4px 0 4px 26px;
+  border-left: 2px solid var(--cinnabar);
+  font-family: var(--serif);
+  font-size: clamp(1.18rem, 4.4vw, 1.56rem);
+  line-height: 1.85;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+  text-align: left;
+}
+
+.result-quote::before {
+  content: "“";
+  position: absolute;
+  left: 2px;
+  top: -10px;
+  font-family: var(--serif);
+  font-size: 38px;
+  line-height: 1;
+  color: rgba(169, 122, 47, 0.35);
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: clamp(34px, 6vh, 52px);
+}
+
+.result-card {
+  position: relative;
+  padding: 24px 24px 22px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background:
+    linear-gradient(155deg, rgba(255, 252, 245, 0.92), rgba(255, 249, 238, 0.62));
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.result-card::after {
+  content: "";
+  position: absolute;
+  right: -30px;
+  bottom: -40px;
+  width: 120px;
+  height: 120px;
+  border: 1px solid rgba(169, 122, 47, 0.12);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.card-no {
+  position: absolute;
+  right: 16px;
+  top: 10px;
+  font-family: var(--serif);
+  font-size: 40px;
+  line-height: 1;
+  color: rgba(169, 122, 47, 0.16);
+  pointer-events: none;
+}
+
+.result-card h3 {
+  margin: 0 0 10px;
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--gold);
+}
+
+.result-card p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: var(--ink-2);
+}
+
+.reveal-card {
+  opacity: 0;
+  animation: riseIn 0.6s var(--ease) forwards;
+  animation-delay: calc(var(--d, 0) * 90ms + 120ms);
+}
+
+.result-chart, .result-others { margin-top: clamp(36px, 6vh, 54px); }
+
+.section-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+}
+
+.section-title h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+}
+
+.section-title span { font-size: 11px; letter-spacing: 0.1em; color: var(--ink-4); }
+
+.radar-wrap {
+  display: grid;
+  place-items: center;
+  padding: 8px 0 0;
+}
+
+#radar { width: min(100%, 380px); height: auto; overflow: visible; }
+
+.radar-grid { fill: none; stroke: rgba(160, 120, 70, 0.22); stroke-width: 1; }
+.radar-axis { stroke: rgba(160, 120, 70, 0.18); stroke-width: 1; }
+.radar-area { fill: rgba(185, 75, 50, 0.16); stroke: var(--cinnabar); stroke-width: 1.6; stroke-linejoin: round; }
+.radar-dot { fill: var(--cinnabar-bright); stroke: #fff8ec; stroke-width: 1; }
+.radar-label { fill: var(--ink-2); font-family: var(--serif); font-size: 12px; letter-spacing: 0.08em; }
+.radar-score { fill: var(--gold); font-family: var(--sans); font-size: 10px; }
+
+.other-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.other-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgba(255, 252, 245, 0.62);
+  box-shadow: 0 4px 14px rgba(120, 85, 45, 0.05);
+}
+
+.other-name {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+.other-type { margin: 2px 0 0; font-size: 11px; letter-spacing: 0.12em; color: var(--ink-4); }
+.other-sim { font-family: var(--serif); font-size: 15px; color: var(--gold); white-space: nowrap; }
+.other-sim i { font-style: normal; font-size: 10px; color: var(--ink-4); }
+
+.result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: clamp(38px, 6vh, 56px);
+}
+
+.result-disclaimer {
+  max-width: 620px;
+  margin: 26px auto 0;
+  font-size: 11px;
+  line-height: 1.8;
+  letter-spacing: 0.05em;
+  color: var(--ink-4);
+  text-align: center;
+}
+
+/* ============ 分享卡片预览 ============ */
+.share-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(48, 34, 22, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: fadeIn 0.24s var(--ease) both;
+}
+
+.share-modal[hidden] { display: none; }
+
+.share-modal-card {
+  width: min(100%, 420px);
+  max-height: calc(100vh - 40px);
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: 0 30px 80px rgba(60, 40, 20, 0.30);
+  animation: riseIn 0.32s var(--ease) both;
+}
+
+.share-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.share-modal-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+}
+
+.share-modal-close {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: rgba(255, 252, 245, 0.7);
+  color: var(--ink-3);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.share-modal-close:hover { color: var(--cinnabar); border-color: rgba(185, 75, 50, 0.4); }
+
+.share-modal-image-wrap {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fdf8ee;
+  box-shadow: 0 6px 18px rgba(120, 85, 45, 0.10);
+}
+
+#share-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 56vh;
+  object-fit: contain;
+  -webkit-touch-callout: default;
+  user-select: none;
+}
+
+.share-modal-tip {
+  margin: 14px 0 0;
+  font-family: var(--serif);
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  color: var(--cinnabar);
+  text-align: center;
+}
+
+.share-modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.share-modal-actions .btn { width: 100%; min-height: 46px; }
+
+.share-modal-hint {
+  margin: 12px 0 0;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--ink-4);
+  text-align: center;
+}
+
+body.modal-open { overflow: hidden; }
+
+/* ============ 提示 ============ */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(28px, env(safe-area-inset-bottom));
+  z-index: 50;
+  max-width: min(86vw, 420px);
+  padding: 10px 20px;
+  border: 1px solid rgba(61, 47, 35, 0.18);
+  border-radius: 999px;
+  background: rgba(61, 47, 35, 0.94);
+  color: #f8f1e3;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 12px);
+  transition: opacity 0.25s, transform 0.25s var(--ease);
+  backdrop-filter: blur(8px);
+}
+
+.toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+/* ============ 响应式 ============ */
+@media (max-width: 720px) {
+  .bg-side-text { display: none; }
+
+  .screen-home { padding-top: max(40px, env(safe-area-inset-top)); }
+
+  .home-title { font-size: clamp(2.45rem, 12.2vw, 3.6rem); }
+
+  .type-chips { gap: 6px; margin-top: 30px; }
+  .type-chips span { padding: 4px 8px; font-size: 11px; letter-spacing: 0.08em; text-indent: 0.08em; }
+
+  .seal-wrap { margin: 28px 0 26px; }
+
+  .result-grid { grid-template-columns: 1fr; }
+
+  .result-hero { flex-direction: column; text-align: center; gap: 16px; }
+
+  .result-heading { text-align: center; }
+
+  .result-name { font-size: clamp(2.9rem, 14vw, 4rem); }
+
+  .result-quote { padding-left: 20px; font-size: clamp(1.1rem, 4.8vw, 1.3rem); }
+
+  .result-actions { flex-direction: column; gap: 10px; }
+  .result-actions .btn { width: min(100%, 360px); }
+
+  .other-list { grid-template-columns: 1fr; }
+
+  .quiz-main { padding-top: 30px; }
+
+  .option { min-height: 60px; padding: 13px 15px; gap: 13px; }
+  .opt-text { font-size: 14.5px; }
+
+  .quiz-foot { flex-direction: column; align-items: flex-start; gap: 6px; }
+
+  .result-card { padding: 22px 20px 20px; }
+}
+
+@media (max-width: 380px) {
+  .home-title { font-size: 2.35rem; }
+  .sim-ring span { font-size: 26px; }
+  .result-name { font-size: 2.7rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.001ms !important;
+  }
+  .reveal, .reveal-card, .option { opacity: 1; }
+}
+</style>
+</head>
+<body>
+<div id="app" class="app">
+  <div class="bg-veil" aria-hidden="true"></div>
+  <div class="bg-glow glow-a" aria-hidden="true"></div>
+  <div class="bg-glow glow-b" aria-hidden="true"></div>
+  <div class="bg-side-text left" aria-hidden="true">知人者智，自知者明</div>
+  <div class="bg-side-text right" aria-hidden="true">见自己，见天地</div>
+
+  <!-- 首页 -->
+  <section id="screen-home" class="screen screen-home is-active" aria-label="测试首页">
+    <div class="home-inner">
+      <p class="eyebrow reveal" data-delay="1">一 场 关 于 灵 魂 的 闲 谈</p>
+      <h1 class="home-title reveal" data-delay="2">
+        你的灵魂<br>
+        <span class="title-accent">是哪位古人？</span>
+      </h1>
+      <p class="home-sub reveal" data-delay="3">40 道生活化选择题 · 7 个性格维度 · 21 位历史人物</p>
+
+      <div class="seal-wrap reveal" data-delay="4">
+        <div class="seal seal-hero">魂</div>
+        <div class="seal-note">以生活为镜<br>照见古人</div>
+      </div>
+
+      <div class="home-actions reveal" data-delay="5">
+        <button id="btn-start" class="btn btn-primary" type="button">
+          <span>开始测一测</span><span class="btn-arrow">→</span>
+        </button>
+        <p class="home-meta">约 3 分钟 · 无需注册 · 仅供娱乐</p>
+      </div>
+
+      <div class="type-chips reveal" data-delay="6" aria-label="可能的结果类型">
+        <span>谋士</span><span>帝王</span><span>文人</span><span>侠客</span><span>诗人</span><span>将领</span><span>隐士</span>
+      </div>
+    </div>
+    <footer class="home-foot">趣味人格测试 · 不是历史考试，也不构成心理诊断</footer>
+  </section>
+
+  <!-- 答题页 -->
+  <section id="screen-quiz" class="screen screen-quiz" aria-label="答题">
+    <header class="quiz-head">
+      <button id="btn-quit" class="ghost-btn" type="button">← 退出</button>
+      <div class="quiz-count"><span id="q-index">01</span><i>/</i>40</div>
+    </header>
+    <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="40" aria-valuenow="1">
+      <div id="progress-bar" class="progress-bar"></div>
+    </div>
+    <main class="quiz-main">
+      <div id="question-card" class="question-card">
+        <p id="q-kicker" class="q-kicker">第 1 题</p>
+        <h2 id="q-title" class="q-title"></h2>
+        <div id="options" class="options"></div>
+      </div>
+      <div class="quiz-foot">
+        <p class="quiz-hint">凭第一直觉选择，没有标准答案</p>
+        <button id="btn-prev" class="text-btn" type="button" hidden>← 上一题</button>
+      </div>
+    </main>
+  </section>
+
+  <!-- 结果页 -->
+  <section id="screen-result" class="screen screen-result" aria-label="测试结果">
+    <div class="result-wrap">
+      <header class="result-head">
+        <p class="result-eyebrow">你与他的灵魂契合度</p>
+        <div class="sim-ring" id="sim-ring">
+          <span id="sim-value">--</span><i>%</i>
+        </div>
+        <p class="result-footnote">你的选择，与他的处世方式有某种呼应</p>
+      </header>
+
+      <div class="result-hero">
+        <div class="pixel-portrait" id="pixel-portrait">
+          <div class="seal pixel-seal" id="result-seal">谋</div>
+        </div>
+        <div class="result-heading">
+          <p class="result-type" id="result-type">谋士 · 三国</p>
+          <h1 class="result-name" id="result-name">诸葛亮</h1>
+          <p class="result-alias" id="result-alias">卧龙先生</p>
+        </div>
+      </div>
+
+      <div class="result-tags" id="result-tags"></div>
+      <blockquote class="result-quote" id="result-quote"></blockquote>
+
+      <div class="result-grid">
+        <article class="result-card reveal-card" data-delay="1">
+          <span class="card-no">壹</span>
+          <h3>你的性格底色</h3>
+          <p id="result-traits"></p>
+        </article>
+        <article class="result-card reveal-card" data-delay="2">
+          <span class="card-no">贰</span>
+          <h3>为什么是他</h3>
+          <p id="result-reason"></p>
+        </article>
+        <article class="result-card reveal-card" data-delay="3">
+          <span class="card-no">叁</span>
+          <h3>隐藏优势</h3>
+          <p id="result-edge"></p>
+        </article>
+        <article class="result-card reveal-card" data-delay="4">
+          <span class="card-no">肆</span>
+          <h3>趣味彩蛋</h3>
+          <p id="result-egg"></p>
+        </article>
+      </div>
+
+      <section class="result-chart" aria-label="七维灵魂图谱">
+        <div class="section-title">
+          <h3>你的七维灵魂图谱</h3>
+          <span>满分 100</span>
+        </div>
+        <div class="radar-wrap">
+          <svg id="radar" viewBox="0 0 340 340" role="img" aria-label="七维人格雷达图"></svg>
+        </div>
+      </section>
+
+      <section class="result-others" aria-label="其他可能">
+        <div class="section-title">
+          <h3>你的灵魂还有另外两面</h3>
+          <span>相似度次之</span>
+        </div>
+        <div id="other-list" class="other-list"></div>
+      </section>
+
+      <div class="result-actions">
+        <button id="btn-share" class="btn btn-primary" type="button"><span>保存分享卡片</span><span class="btn-arrow">↓</span></button>
+        <button id="btn-copy" class="btn btn-ghost" type="button">复制结果文案</button>
+        <button id="btn-restart" class="btn btn-text" type="button">重新测一次</button>
+      </div>
+
+      <p class="result-disclaimer">本测试为趣味内容，不构成任何心理诊断。长按保存分享卡片，或直接截图发到小红书 / 朋友圈。</p>
+    </div>
+  </section>
+</div>
+
+<canvas id="share-canvas" width="1080" height="1440" hidden></canvas>
+
+<div id="share-modal" class="share-modal" hidden>
+  <div class="share-modal-card" role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
+    <div class="share-modal-head">
+      <p id="share-modal-title" class="share-modal-title">分享卡片已生成</p>
+      <button id="share-close" class="share-modal-close" type="button" aria-label="关闭">×</button>
+    </div>
+    <div class="share-modal-image-wrap">
+      <img id="share-image" alt="灵魂历史人物分享卡片">
+    </div>
+    <p class="share-modal-tip" id="share-tip">长按图片保存到相册</p>
+    <div class="share-modal-actions">
+      <button id="share-native" class="btn btn-primary" type="button" hidden>分享 / 保存图片</button>
+      <a id="share-download" class="btn btn-ghost" download>下载图片</a>
+      <button id="share-done" class="btn btn-text" type="button">关闭</button>
+    </div>
+    <p class="share-modal-hint">长按没有反应？直接截屏也可以。</p>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>/* 40 道生活化题目
+ * 每题 4 个选项，t = 文案，s = 维度加分
+ * 维度：m 谋略 / j 统御 / w 文心 / x 侠义 / s 诗情 / b 执行 / y 隐逸
+ * 说明：回避、躺平类选项刻意采用 2 分主维，避免"隐逸"维度被系统性抬高。
+ */
+window.SOUL_QUESTIONS = [
+  {
+    q: "周末突然空出一整天，你最想怎么过？",
+    o: [
+      { t: "关掉手机睡到自然醒，谁也别找我", s: { y: 3 } },
+      { t: "约上三五好友，去吃一顿热闹的火锅", s: { x: 3, s: 1 } },
+      { t: "泡杯茶，翻完一本一直没读完的书", s: { w: 3, y: 1 } },
+      { t: "把拖了很久的事情一口气清完", s: { b: 3 } }
+    ]
+  },
+  {
+    q: "群里有人转发了一条明显不实的信息，你会？",
+    o: [
+      { t: "直接把事实摆出来，一条条纠正", s: { w: 3, m: 1 } },
+      { t: "私聊关系好的人，提醒一句就好", s: { m: 3, y: 1 } },
+      { t: "划走，懒得管", s: { y: 3 } },
+      { t: "带头把话题拉回正轨", s: { j: 3, x: 1 } }
+    ]
+  },
+  {
+    q: "做重要决定前，你的习惯是？",
+    o: [
+      { t: "列清单、算利弊，能想到的都过一遍", s: { m: 3 } },
+      { t: "先问自己「想不想」，感觉对了就走", s: { s: 3, x: 1 } },
+      { t: "找几个靠谱的人聊聊再定", s: { x: 3, w: 1 } },
+      { t: "定个期限，时间一到立刻拍板", s: { j: 3, b: 1 } }
+    ]
+  },
+  {
+    q: "一场聚会里，你多半是？",
+    o: [
+      { t: "张罗全局、安排座位和点菜的人", s: { j: 3 } },
+      { t: "躲在角落，和一个人深聊", s: { y: 3, w: 1 } },
+      { t: "气氛担当，讲段子把大家逗笑", s: { x: 3, s: 1 } },
+      { t: "安静观察，谁和谁关系微妙都看在眼里", s: { m: 3 } }
+    ]
+  },
+  {
+    q: "被人误解时，你的第一反应是？",
+    o: [
+      { t: "解释清楚，不能让误会留下", s: { w: 3, j: 1 } },
+      { t: "心里堵一会儿，懒得辩解", s: { s: 3, y: 1 } },
+      { t: "用行动证明，话不多说", s: { b: 3 } },
+      { t: "算了，懂我的人自然懂", s: { y: 3 } }
+    ]
+  },
+  {
+    q: "你更愿意把时间花在？",
+    o: [
+      { t: "学一项能立刻用上的技能", s: { b: 3 } },
+      { t: "研究一个没什么用的冷知识", s: { w: 3 } },
+      { t: "经营一段值得的关系", s: { x: 3 } },
+      { t: "一个人发呆、走神、想东想西", s: { s: 3, y: 1 } }
+    ]
+  },
+  {
+    q: "旅行时，你属于哪种人？",
+    o: [
+      { t: "攻略做满，时间精确到半小时", s: { m: 3, b: 1 } },
+      { t: "到了再说，跟着感觉走", s: { s: 3, x: 1 } },
+      { t: "找间老宅住下，哪儿也不去", s: { y: 3 } },
+      { t: "一定要去当地最野的地方闯一闯", s: { x: 3 } }
+    ]
+  },
+  {
+    q: "遇到不公平的事，你通常？",
+    o: [
+      { t: "当场站出来，哪怕得罪人", s: { x: 3 } },
+      { t: "记下来，找个更合适的时机处理", s: { m: 3 } },
+      { t: "心里不平，但不会出头", s: { y: 3, s: 1 } },
+      { t: "组织大家一起争取", s: { j: 3, x: 1 } }
+    ]
+  },
+  {
+    q: "你的书桌或电脑桌面通常？",
+    o: [
+      { t: "分类清楚，文件命名规整", s: { b: 3, m: 1 } },
+      { t: "堆得乱，但我知道东西在哪", s: { w: 3 } },
+      { t: "干净得像没人用过", s: { y: 3 } },
+      { t: "随手放，想到什么摆什么", s: { s: 3 } }
+    ]
+  },
+  {
+    q: "深夜里，你更容易？",
+    o: [
+      { t: "复盘白天说错的某句话", s: { w: 3, m: 1 } },
+      { t: "突然想写点什么、画点什么", s: { s: 3, w: 1 } },
+      { t: "规划明天要做的事", s: { b: 3 } },
+      { t: "刷手机，什么也不想", s: { y: 3 } }
+    ]
+  },
+  {
+    q: "朋友向你借钱，你？",
+    o: [
+      { t: "先问用途，再决定借多少", s: { m: 3 } },
+      { t: "能帮就帮，不好意思拒绝", s: { x: 3 } },
+      { t: "委婉拒绝，但心里过意不去", s: { y: 3, s: 1 } },
+      { t: "借可以，写清楚什么时候还", s: { j: 3, b: 1 } }
+    ]
+  },
+  {
+    q: "你对自己的评价更接近？",
+    o: [
+      { t: "脑子转得比嘴快", s: { m: 3 } },
+      { t: "心里有团火，藏不住", s: { x: 3, s: 1 } },
+      { t: "情绪比理智先到", s: { s: 3 } },
+      { t: "稳，慢，但走得远", s: { b: 3, y: 1 } }
+    ]
+  },
+  {
+    q: "一个人吃饭时，你会？",
+    o: [
+      { t: "边吃边看剧、刷视频", s: { s: 3 } },
+      { t: "认真吃，享受这一顿", s: { y: 3 } },
+      { t: "顺便处理工作消息", s: { b: 3 } },
+      { t: "观察邻桌的人，脑补他们的故事", s: { w: 3, m: 1 } }
+    ]
+  },
+  {
+    q: "你更怕哪种遗憾？",
+    o: [
+      { t: "明明能赢，却因为犹豫输了", s: { j: 3, b: 1 } },
+      { t: "没能保护好身边的人", s: { x: 3 } },
+      { t: "没活成自己想要的样子", s: { s: 3, y: 1 } },
+      { t: "一辈子没弄明白一些事", s: { w: 3 } }
+    ]
+  },
+  {
+    q: "接到一个完全陌生的任务，你会？",
+    o: [
+      { t: "先拆解、找规律、做方案", s: { m: 3 } },
+      { t: "先干起来，边做边改", s: { b: 3, x: 1 } },
+      { t: "找做过的人请教", s: { x: 3, w: 1 } },
+      { t: "有点抗拒，先拖一拖", s: { y: 2 } }
+    ]
+  },
+  {
+    q: "你回消息的风格是？",
+    o: [
+      { t: "秒回，尽量不让对方等", s: { x: 3 } },
+      { t: "想清楚再回，常常过很久", s: { m: 3, w: 1 } },
+      { t: "能一句说完，绝不说两句", s: { b: 3 } },
+      { t: "看心情，有时一连串，有时已读不回", s: { s: 3, y: 1 } }
+    ]
+  },
+  {
+    q: "看到一件很贵但很美的东西，你？",
+    o: [
+      { t: "算一下性价比，放下", s: { m: 3 } },
+      { t: "喜欢就买，快乐难得", s: { s: 3, x: 1 } },
+      { t: "拍张照，当作拥有过", s: { y: 2 } },
+      { t: "记下来，等一个更值得的时机", s: { b: 3 } }
+    ]
+  },
+  {
+    q: "你在团队里最常扮演？",
+    o: [
+      { t: "定方向的人", s: { j: 3 } },
+      { t: "查漏洞的人", s: { m: 3 } },
+      { t: "干活最多的人", s: { b: 3 } },
+      { t: "调和气氛的人", s: { x: 3, s: 1 } }
+    ]
+  },
+  {
+    q: "别人夸你，你更受用哪句？",
+    o: [
+      { t: "「你想得真深」", s: { w: 3 } },
+      { t: "「跟着你特别安心」", s: { b: 3, x: 1 } },
+      { t: "「你活得好自在」", s: { y: 3 } },
+      { t: "「你身上有股劲儿」", s: { x: 3, j: 1 } }
+    ]
+  },
+  {
+    q: "你手机相册里最多的是？",
+    o: [
+      { t: "风景、天空、光影", s: { s: 3 } },
+      { t: "截图、资料、笔记", s: { w: 3, m: 1 } },
+      { t: "和朋友的合照", s: { x: 3 } },
+      { t: "猫猫狗狗和乱七八糟的小东西", s: { y: 3, s: 1 } }
+    ]
+  },
+  {
+    q: "计划被打乱时，你会？",
+    o: [
+      { t: "迅速重新排一遍", s: { m: 3, j: 1 } },
+      { t: "有点烦，但很快接受", s: { y: 3 } },
+      { t: "干脆摆烂，先快乐一会儿", s: { s: 3, y: 1 } },
+      { t: "顺势看看有没有新机会", s: { x: 3, m: 1 } }
+    ]
+  },
+  {
+    q: "你更享受哪种成就感？",
+    o: [
+      { t: "把一件难事啃下来", s: { b: 3 } },
+      { t: "被重要的人需要", s: { x: 3 } },
+      { t: "想通一个困扰很久的问题", s: { w: 3, m: 1 } },
+      { t: "在人群里被看见、被认可", s: { j: 3, s: 1 } }
+    ]
+  },
+  {
+    q: "如果可以选一种生活方式，你会选？",
+    o: [
+      { t: "居庙堂之上，做一番大事", s: { j: 3 } },
+      { t: "走江湖之远，交天下朋友", s: { x: 3 } },
+      { t: "守一方小院，读书种花", s: { y: 3, w: 1 } },
+      { t: "浪迹山水，写诗喝酒", s: { s: 3, y: 1 } }
+    ]
+  },
+  {
+    q: "你对「规则」的态度是？",
+    o: [
+      { t: "规则是底线，最好别破", s: { b: 3 } },
+      { t: "规则是工具，该用就用，该绕就绕", s: { m: 3 } },
+      { t: "规则是人定的，不合理就该改", s: { x: 3, j: 1 } },
+      { t: "规则跟我关系不大", s: { y: 2 } }
+    ]
+  },
+  {
+    q: "吵架时，你通常是？",
+    o: [
+      { t: "逻辑清晰，一条条说", s: { w: 3, m: 1 } },
+      { t: "声音先大起来，过后又后悔", s: { x: 3, s: 1 } },
+      { t: "不说话，冷着脸", s: { y: 3 } },
+      { t: "主动递台阶，把事翻篇", s: { j: 3, x: 1 } }
+    ]
+  },
+  {
+    q: "你最容易被打动的是？",
+    o: [
+      { t: "一个人拼尽全力却失败的样子", s: { x: 3, s: 1 } },
+      { t: "一句说得很准的话", s: { w: 3 } },
+      { t: "有人记得你随口提过的小事", s: { s: 3, x: 1 } },
+      { t: "一件做得极漂亮的事", s: { b: 3, m: 1 } }
+    ]
+  },
+  {
+    q: "你对自己的身体态度？",
+    o: [
+      { t: "能躺着就不坐着", s: { y: 2 } },
+      { t: "该练就练，身体是本钱", s: { b: 3 } },
+      { t: "想练，但总是明天开始", s: { s: 3 } },
+      { t: "喜欢有挑战的运动，越刺激越好", s: { x: 3 } }
+    ]
+  },
+  {
+    q: "你收到一条很长很长的消息，会？",
+    o: [
+      { t: "认真读完，逐条回", s: { w: 3, x: 1 } },
+      { t: "先扫一眼，抓重点", s: { m: 3 } },
+      { t: "等有空再回，然后忘了", s: { y: 3 } },
+      { t: "直接打电话说清楚", s: { j: 3, b: 1 } }
+    ]
+  },
+  {
+    q: "你更愿意和哪种人做朋友？",
+    o: [
+      { t: "聪明、能聊到一块的", s: { w: 3, m: 1 } },
+      { t: "仗义、有事真上的", s: { x: 3 } },
+      { t: "温和、相处不累的", s: { y: 3 } },
+      { t: "有野心、能带着你往前走的", s: { j: 3 } }
+    ]
+  },
+  {
+    q: "深夜情绪低落时，你怎么处理？",
+    o: [
+      { t: "写下来，或者发一条仅自己可见", s: { s: 3, w: 1 } },
+      { t: "找个人聊聊", s: { x: 3 } },
+      { t: "睡一觉，明天就好了", s: { b: 3, y: 1 } },
+      { t: "干脆列个计划，把事情一件件解决", s: { j: 3, b: 1 } }
+    ]
+  },
+  {
+    q: "你更认同哪句话？",
+    o: [
+      { t: "「谋定而后动」", s: { m: 3 } },
+      { t: "「虽千万人吾往矣」", s: { x: 3, j: 1 } },
+      { t: "「人生得意须尽欢」", s: { s: 3, x: 1 } },
+      { t: "「采菊东篱下，悠然见南山」", s: { y: 3 } }
+    ]
+  },
+  {
+    q: "你的钱包或余额，通常是？",
+    o: [
+      { t: "有规划，该花花该省省", s: { m: 3, b: 1 } },
+      { t: "想花就花，月月光", s: { s: 3, x: 1 } },
+      { t: "能省则省，看着数字安心", s: { y: 3, b: 1 } },
+      { t: "愿意为喜欢的人和事花钱", s: { x: 3 } }
+    ]
+  },
+  {
+    q: "面对一个新圈子，你会？",
+    o: [
+      { t: "先观察谁说了算", s: { m: 3 } },
+      { t: "主动打招呼，很快熟起来", s: { x: 3 } },
+      { t: "等别人来找我", s: { y: 3 } },
+      { t: "展示一下自己的本事", s: { j: 3, b: 1 } }
+    ]
+  },
+  {
+    q: "你做事时的节奏是？",
+    o: [
+      { t: "要么不做，要做就做到最好", s: { b: 3 } },
+      { t: "慢慢来，比较快", s: { y: 2, w: 1 } },
+      { t: "三分钟热度，但热的时候很猛", s: { s: 3, x: 1 } },
+      { t: "先想清楚值不值得做，再决定投入多少", s: { m: 3, b: 1 } }
+    ]
+  },
+  {
+    q: "你更愿意被记住的是？",
+    o: [
+      { t: "你做成的事", s: { b: 3 } },
+      { t: "你写下的东西", s: { w: 3, s: 1 } },
+      { t: "你对别人的好", s: { x: 3 } },
+      { t: "你活出的样子", s: { y: 3, s: 1 } }
+    ]
+  },
+  {
+    q: "看到有人插队，你会？",
+    o: [
+      { t: "直接开口提醒", s: { x: 3 } },
+      { t: "看情况，对方不好惹就算了", s: { m: 3, y: 1 } },
+      { t: "心里骂两句，忍了", s: { s: 3, y: 1 } },
+      { t: "叫工作人员来处理", s: { j: 3, m: 1 } }
+    ]
+  },
+  {
+    q: "你理想中的周末早晨？",
+    o: [
+      { t: "睡到自然醒，阳光落在被子上", s: { y: 3, s: 1 } },
+      { t: "早起跑步，回来冲个澡", s: { b: 3 } },
+      { t: "泡壶茶，看会儿书", s: { w: 3, y: 1 } },
+      { t: "约人吃早茶，聊到中午", s: { x: 3 } }
+    ]
+  },
+  {
+    q: "你怎么看待「输」？",
+    o: [
+      { t: "输了就是输了，下次赢回来", s: { b: 3 } },
+      { t: "会难受很久，反复想哪里错了", s: { w: 3, s: 1 } },
+      { t: "无所谓，过程开心就行", s: { s: 3, y: 1 } },
+      { t: "不甘心，但不会表现出来", s: { m: 3, j: 1 } }
+    ]
+  },
+  {
+    q: "如果朋友做了对不起你的事，你会？",
+    o: [
+      { t: "直接说开，能处就处，不能就散", s: { x: 3, j: 1 } },
+      { t: "慢慢疏远，不撕破脸", s: { m: 3, y: 1 } },
+      { t: "记在心里，很难再信任", s: { w: 3, m: 1 } },
+      { t: "难过一阵，最后还是会原谅", s: { s: 3, x: 1 } }
+    ]
+  },
+  {
+    q: "最后一题：你希望别人怎么形容你？",
+    o: [
+      { t: "「这人心里有数」", s: { m: 3 } },
+      { t: "「这人靠得住」", s: { b: 3, x: 1 } },
+      { t: "「这人真有意思」", s: { s: 3, w: 1 } },
+      { t: "「这人活得明白」", s: { y: 3, w: 1 } }
+    ]
+  }
+];
+
+
+/* 七种灵魂类型 */
+window.SOUL_TYPES = {
+  strategist: { name: '谋士', seal: '谋', line: '以智破局', color: '#5f8f83' },
+  ruler:      { name: '帝王', seal: '帝', line: '以势驭人', color: '#c05a45' },
+  scholar:    { name: '文人', seal: '文', line: '以文见心', color: '#c2a36b' },
+  knight:     { name: '侠客', seal: '侠', line: '以义立身', color: '#c47a5a' },
+  poet:       { name: '诗人', seal: '诗', line: '以情观世', color: '#b98aa6' },
+  general:    { name: '将领', seal: '将', line: '以勇破阵', color: '#7f97ad' },
+  hermit:     { name: '隐士', seal: '隐', line: '以静养心', color: '#8fa77e' }
+};
+
+/* 21 位历史人物
+ * vector 为七维人格画像（0-10）：m 谋略 / j 统御 / w 文心 / x 侠义 / s 诗情 / b 执行 / y 隐逸
+ */
+window.SOUL_PEOPLE = [
+  {
+    id: 'zhugeliang', name: '诸葛亮', alias: '卧龙先生', era: '三国', type: 'strategist',
+    tags: ['算无遗策', '稳如泰山', '操心的命'],
+    vector: { m: 10, j: 5, w: 6, x: 4, s: 3, b: 6, y: 3 },
+    quote: '世事如棋，我习惯先看三步；可有些人，值得我赌上全部。',
+    traits: '你不太容易被情绪牵着走。局面越乱，你越安静，先把人和事拆开，再一条条找出路。你对"靠谱"有执念，答应的事会放在心里反复盘。',
+    reason: '你反复选择"先想清楚""找规律""算利弊"，遇到误解也倾向用行动而不是争吵来解决——这正是卧龙式的稳与深。',
+    edge: '你的隐藏优势是"托底"：大家慌成一团时，你总能用一句判断把人心按回原位。',
+    egg: '《三国志》里说，诸葛亮年轻时常自比管仲、乐毅，周围人大多不服，只有徐庶几个人信他。你大概也经历过"说了没人信，后来真做成了"的时刻。',
+    share: '我测出来是诸葛亮：算得清天下事，算不清自己那颗操心命。'
+  },
+  {
+    id: 'zhangliang', name: '张良', alias: '留侯', era: '西汉', type: 'strategist',
+    tags: ['谋定后动', '功成身退', '人间清醒'],
+    vector: { m: 10, j: 4, w: 6, x: 2, s: 2, b: 3, y: 8 },
+    quote: '我可以入局，也可以随时抽身；赢不难，难的是赢了还走得掉。',
+    traits: '你看得懂局势，也看得懂人心，但不喜欢站在最亮的地方。你擅长给别人递梯子，也擅长给自己留后路。热闹散场时，你往往第一个消失。',
+    reason: '你既有"先算一步"的冷静，又有"算了，懂我的人自然懂"的疏离。你不排斥权力，却始终给自己留着一条退路。',
+    edge: '你的隐藏优势是"止损"：别人还在死磕，你已经判断出这件事不值得，并且能体面地退场。',
+    egg: '张良帮刘邦打下天下后，说"愿弃人间事，欲从赤松子游"，真的去学辟谷修仙了。功成不居，在中国历史上是极稀缺的能力。',
+    share: '我测出来是张良：入得了局，也退得出场。'
+  },
+  {
+    id: 'liubowen', name: '刘伯温', alias: '郁离子', era: '明初', type: 'strategist',
+    tags: ['神机妙算', '嘴硬心软', '劳碌命'],
+    vector: { m: 9, j: 8, w: 6, x: 3, s: 4, b: 5, y: 3 },
+    quote: '三分天下靠算，一统江山靠熬；我两样都占了。',
+    traits: '你脑子快、嘴也快，看到问题忍不住要说。你对自己要求高，对队友也高，常常一边嫌弃一边把活干完。你信逻辑，也信"这事总得有人管"。',
+    reason: '你身上同时有"谋"和"管"的劲：既会拆解问题，又愿意站出来定方向、催进度，还带一点文人的表达欲。',
+    edge: '你的隐藏优势是"把复杂讲明白"：再绕的事，经你一讲，别人就知道该干什么了。',
+    egg: '民间有句"三分天下诸葛亮，一统江山刘伯温"。但刘伯温晚年并不顺，辞官归乡后仍被猜忌。太聪明的人，往往最累。',
+    share: '我测出来是刘伯温：脑子停不下来，嘴也停不下来。'
+  },
+  {
+    id: 'qinshihuang', name: '秦始皇', alias: '始皇帝', era: '秦', type: 'ruler',
+    tags: ['说一不二', '目标感爆棚', '不回头'],
+    vector: { m: 5, j: 10, w: 1, x: 2, s: 1, b: 7, y: 1 },
+    quote: '路是我选的，规矩也是我定的；你可以不服，但得跟上。',
+    traits: '你目标感极强，讨厌拖泥带水。一旦认定方向，你会把资源、时间、人全部压上去。你不怕得罪人，只怕事情做不成。偶尔显得硬，其实只是没空解释。',
+    reason: '你答题时总在选"拍板""定方向""做到最好"，对"随便""算了"兴趣不大。这种把事推到底的劲，很像那位横扫六合的始皇帝。',
+    edge: '你的隐藏优势是"破局"：别人还在讨论可行性，你已经把第一块砖砌上了。',
+    egg: '秦始皇每天要批阅的竹简，史书记载"以衡石量书"，不批完不休息。工作狂这件事，他算是祖师爷。',
+    share: '我测出来是秦始皇：不解释，先做完。'
+  },
+  {
+    id: 'wuzetian', name: '武则天', alias: '则天皇帝', era: '武周', type: 'ruler',
+    tags: ['铁腕掌局', '天生主角', '不解释'],
+    vector: { m: 5, j: 9, w: 4, x: 4, s: 3, b: 10, y: 1 },
+    quote: '这天下，我既然坐得上来，就坐得稳。',
+    traits: '你目标清楚，手腕利落，能在复杂局面里迅速找到关键的人。你不怕被议论，也不太需要所有人喜欢。你重结果，也重掌控；柔软的一面，只留给极少数人。',
+    reason: '你的统御、谋略与执行同时在线，隐逸极低：你更愿意走到台前，把局面握在自己手里，而不是退到人群后面。这种"既要，又能"的劲，很像那位从才人走到皇帝的女性。',
+    edge: '你的隐藏优势是"用人"：你敢用别人不敢用的人，也敢在关键时刻换人，不被情面绑住。',
+    egg: '武则天十四岁入宫，从唐太宗的才人，一路做到皇后、太后，最后自己称帝，改国号为周。她死后立了一块无字碑，功过留给后人评说。中国历史上，只此一位女皇帝。',
+    share: '我测出来是武则天：这天下，我坐得，也坐得稳。'
+  },
+  {
+    id: 'tangtaizong', name: '唐太宗', alias: '天可汗', era: '唐', type: 'ruler',
+    tags: ['能听劝', '会用人', '心里有杆秤'],
+    vector: { m: 7, j: 9, w: 8, x: 4, s: 2, b: 5, y: 2 },
+    quote: '我不怕你说我错，我怕的是没人敢说。',
+    traits: '你有主见，但不独断。你愿意听不同意见，也懂得在关键时刻拍板。你重视结果，也在意别人怎么看你。你身上有一种"把事做成，还要做得漂亮"的劲儿。',
+    reason: '你兼具谋略、决断与文心：既会算，也敢定，还愿意听人把话说完。这种平衡感，是贞观之治的底色。',
+    edge: '你的隐藏优势是"用人"：你未必是最强的那个，但你知道谁该放在哪里。',
+    egg: '魏征死后，唐太宗说"以铜为镜，可以正衣冠；以史为镜，可以知兴替；以人为镜，可以明得失"。能说出这话的老板，不多。',
+    share: '我测出来是唐太宗：听得进逆耳的话，做得出决断的事。'
+  },
+  {
+    id: 'sushi', name: '苏轼', alias: '东坡居士', era: '北宋', type: 'scholar',
+    tags: ['全能选手', '苦中作乐', '朋友遍天下'],
+    vector: { m: 5, j: 3, w: 9, x: 8, s: 6, b: 4, y: 7 },
+    quote: '生活给我一记闷棍，我先研究这棍子是什么木头的。',
+    traits: '你兴趣广、心态好，再糟的处境也能给自己找到乐子。你写东西、做饭、交朋友都在行，情绪来了就写两笔，转身又能张罗一桌饭。你不是没心没肺，是知道愁也没用。',
+    reason: '你的文心很高，还带着侠气和一点隐逸。你既想被人看见，又随时能退回自己的小世界——这就是东坡的弹性。',
+    edge: '你的隐藏优势是"复原力"：被生活按下去，你能自己弹回来，还能顺手写个段子。',
+    egg: '苏轼被贬到黄州，穷得自己开荒种地，顺手研究出了东坡肉；被贬到海南，还写信说生蚝好吃，让儿子别告诉别人，怕大家来抢。',
+    share: '我测出来是苏轼：人生起落，先吃口热的。'
+  },
+  {
+    id: 'wangyangming', name: '王阳明', alias: '阳明先生', era: '明', type: 'scholar',
+    tags: ['想得深', '做得狠', '知行合一'],
+    vector: { m: 8, j: 6, w: 9, x: 5, s: 2, b: 8, y: 3 },
+    quote: '想不明白就先做，做着做着，心就亮了。',
+    traits: '你不是空想型选手。你会反复追问"为什么"，但问完了一定要去试。你对自己诚实，不太爱装，也不容易被场面话糊弄。你相信人心里自有一杆秤。',
+    reason: '你的文心、谋略、执行力同时在线，还带着一点带队伍的劲。这种"既想得透又干得动"的组合，很像阳明先生。',
+    edge: '你的隐藏优势是"定心"：越是乱的时候，你越能回到事情本身。',
+    egg: '王阳明在贵州龙场驿，住在山洞里，天天琢磨"圣人处此，更有何道"，某天半夜突然想通，史称"龙场悟道"。那年他三十七岁，正在人生谷底。',
+    share: '我测出来是王阳明：心里有光，手上也有活。'
+  },
+  {
+    id: 'liqingzhao', name: '李清照', alias: '易安居士', era: '宋', type: 'scholar',
+    tags: ['才情满格', '爱憎分明', '不服输'],
+    vector: { m: 2, j: 1, w: 9, x: 1, s: 8, b: 1, y: 2 },
+    quote: '我可以写尽婉约，也可以骂得你抬不起头。',
+    traits: '你感受力强，文字和审美是你的舒适区。你看起来温和，其实主意很正，认定的事不会轻易改。你记性好，谁对你好、谁让你失望，你都记得清清楚楚。',
+    reason: '你的文心与诗情都极高，情绪浓度也高；但同时带着"生当作人杰"的烈性。柔与刚在你身上并不冲突。',
+    edge: '你的隐藏优势是"表达"：别人说不清的感受，你能一句话说到点子上。',
+    egg: '李清照不只是写"寻寻觅觅"，她还写过"生当作人杰，死亦为鬼雄"，骂南宋朝廷不争气。婉约是她的风格，不是她的全部。',
+    share: '我测出来是李清照：写得柔，骨子里硬。'
+  },
+  {
+    id: 'libai', name: '李白', alias: '青莲居士', era: '唐', type: 'poet',
+    tags: ['天生自由', '说走就走', '气氛组组长'],
+    vector: { m: 2, j: 1, w: 6, x: 9, s: 10, b: 2, y: 6 },
+    quote: '人间的规矩太多，我先干为敬。',
+    traits: '你活得比较凭感觉，喜欢新鲜、热闹和一切有劲的东西。你不太擅长长期忍耐，但特别擅长把普通日子过出戏剧感。你朋友多，真心话也不少，只是转身很快。',
+    reason: '你的诗情与侠义都拉满，隐逸也不低：想浪迹山水，也想交天下朋友。这种"又浪漫又野"的组合，是李白式的自由。',
+    edge: '你的隐藏优势是"点火"：你能把一群人的情绪瞬间点着，让无聊的场合活过来。',
+    egg: '李白四十三岁被唐玄宗"赐金放还"，相当于拿着遣散费离开长安。他转头写下"仰天大笑出门去，我辈岂是蓬蒿人"。被炒鱿鱼还能写出这种句子，心态确实好。',
+    share: '我测出来是李白：人生嘛，尽兴要紧。'
+  },
+  {
+    id: 'dufu', name: '杜甫', alias: '少陵野老', era: '唐', type: 'poet',
+    tags: ['共情力强', '心里装事', '越难越真'],
+    vector: { m: 3, j: 2, w: 7, x: 4, s: 9, b: 4, y: 4 },
+    quote: '我自己的屋顶漏着雨，还是忍不住想别人有没有地方住。',
+    traits: '你共情力强，见不得别人受苦，也容易把别人的情绪背到自己身上。你做事认真，哪怕不被看见也会做完。你的底色是温厚的，但遇到不公，心里会烧很久。',
+    reason: '你的诗情与文心都很高，侠义也不低，还带着一点执行者的韧。你不是只会叹气的人，你会把看见的苦写下来、做下去。',
+    edge: '你的隐藏优势是"看见"：你总能注意到别人忽略的难处，并且愿意搭把手。',
+    egg: '杜甫在成都浣花溪边盖了间茅屋，秋风把屋顶掀了，他写下"安得广厦千万间，大庇天下寒士俱欢颜"。自己淋着雨，先想别人有没有伞。',
+    share: '我测出来是杜甫：自己淋雨，还想着给别人撑伞。'
+  },
+  {
+    id: 'wangwei', name: '王维', alias: '摩诘居士', era: '唐', type: 'poet',
+    tags: ['自带滤镜', '喜静', '体面退场'],
+    vector: { m: 3, j: 1, w: 8, x: 3, s: 7, b: 2, y: 6 },
+    quote: '热闹是他们的，我有一整座山。',
+    traits: '你审美在线，喜欢干净、安静、有留白的东西。你不爱争，但不是没能力争，只是觉得没必要。你擅长在人群之外给自己找一个舒服的位置。',
+    reason: '你的诗情、文心与隐逸三高，侠义很低：你更愿意"行到水穷处，坐看云起时"，而不是冲上去争个输赢。',
+    edge: '你的隐藏优势是"审美"：你能把一件事做得好看，这本身就是稀缺能力。',
+    egg: '王维在蓝田辋川买了处别业，半官半隐，一住就是很多年。他的诗里有画，画里有禅，苏轼说他"诗中有画，画中有诗"。',
+    share: '我测出来是王维：不争不抢，自有山水。'
+  },
+  {
+    id: 'jingke', name: '荆轲', alias: '荆卿', era: '战国', type: 'knight',
+    tags: ['一腔热血', '重情重义', '不计后果'],
+    vector: { m: 4, j: 4, w: 3, x: 10, s: 7, b: 7, y: 2 },
+    quote: '有些事明知做不成，也得有人去做。',
+    traits: '你讲义气，答应朋友的事会拼命做到。你不太会算细账，情绪上来就往前冲。你怕的不是失败，是临阵退缩后看不起自己。你身上有一种老派的、不合时宜的浪漫。',
+    reason: '你的侠义与诗情都很高，执行力也不弱。你选"当场站出来""虽千万人吾往矣"，也选"拼尽全力却失败"——这正是易水边那个人的底色。',
+    edge: '你的隐藏优势是"担当"：真到了需要有人站出来的时刻，你不会往后躲。',
+    egg: '荆轲出发去刺秦王，在易水边唱"风萧萧兮易水寒，壮士一去兮不复还"。在场的人头发都竖起来了。他知道回不来，还是去了。',
+    share: '我测出来是荆轲：明知不可为，也要走一趟。'
+  },
+  {
+    id: 'guojie', name: '郭解', alias: '郭翁伯', era: '西汉', type: 'knight',
+    tags: ['江湖气', '会来事', '有分寸的狠'],
+    vector: { m: 6, j: 5, w: 2, x: 10, s: 2, b: 6, y: 4 },
+    quote: '江湖不是打打杀杀，江湖是人情世故。',
+    traits: '你身上有股江湖气：重承诺、讲面子、会看人。你不喜欢硬碰硬，更擅长用关系和分寸把事情摆平。你有底线，但底线外面还有一层灵活的余地。',
+    reason: '你的侠义很高，但不是莽夫型：谋略、统御、执行都不低，隐逸也有几分。你更像那个在民间有威望、能让各方卖面子的游侠。',
+    edge: '你的隐藏优势是"摆平"：再僵的局面，你也能找到一个大家都下得来台的办法。',
+    egg: '郭解是《史记·游侠列传》里的人物，司马迁说他"貌不及中人"，但天下人都愿意跟他。后来朝廷把豪强迁到茂陵，连大将军卫青都替他说话。',
+    share: '我测出来是郭解：不靠拳头，靠面子。'
+  },
+  {
+    id: 'nieyinniang', name: '聂隐娘', alias: '隐娘', era: '唐', type: 'knight',
+    tags: ['静水深流', '独来独往', '一击即走'],
+    vector: { m: 4, j: 2, w: 4, x: 10, s: 3, b: 6, y: 8 },
+    quote: '我不需要热闹，我只需要在关键的时候，出现一次。',
+    traits: '你话不多，存在感却强。你习惯独处，观察力惊人，出手不多但很准。你不喜欢解释自己，也不爱欠人情。别人以为你冷，其实你只是把力气留给值得的事。',
+    reason: '你的侠义与隐逸都高，谋略与执行也在线：既有出手的能力，又有抽身的清醒。这种"隐于市、动如电"的气质，很像聂隐娘。',
+    edge: '你的隐藏优势是"精准"：你不浪费力气，一旦出手，往往直接命中要害。',
+    egg: '聂隐娘出自唐代裴铏的传奇小说。她十岁被尼姑带走学艺，五年后回家，能藏匕首于脑后，来去无踪。金庸说她是"中国武侠小说的老祖宗"之一。',
+    share: '我测出来是聂隐娘：平时隐身，关键时刻一刀。'
+  },
+  {
+    id: 'hanxin', name: '韩信', alias: '淮阴侯', era: '西汉', type: 'general',
+    tags: ['能忍能算', '业务天花板', '不太会来事'],
+    vector: { m: 9, j: 5, w: 2, x: 3, s: 1, b: 10, y: 1 },
+    quote: '你可以从我胯下过去，但别指望我一直在下面。',
+    traits: '你能忍常人所不能忍，也能做常人所不能做。你把本事看得比面子重，受过的委屈会变成后来的筹码。你在专业上极自信，在人情上偶尔迟钝。',
+    reason: '你的执行力与谋略都很高，统御也不低，但侠义和隐逸偏弱。你更像那个把仗打到极致、却不太擅长处理人际的兵仙。',
+    edge: '你的隐藏优势是"专业碾压"：别人靠关系，你靠不可替代。',
+    egg: '韩信年轻时受过胯下之辱，后来被封为楚王，还把那个屠夫找来封了个小官，说"此壮士也"。能忍的人不少，忍完还能不报复的，不多。',
+    share: '我测出来是韩信：受得了委屈，打得了硬仗。'
+  },
+  {
+    id: 'yuefei', name: '岳飞', alias: '鹏举', era: '南宋', type: 'general',
+    tags: ['一根筋', '使命感', '对自己最狠'],
+    vector: { m: 4, j: 6, w: 9, x: 9, s: 3, b: 9, y: 2 },
+    quote: '有些事不是值不值得，是该不该。',
+    traits: '你责任感极强，答应的事会扛到底。你自律，能吃苦，看不惯敷衍。你对人真诚，但不太会绕弯子，有时会因为太直而吃亏。你心里有一条不能退的线。',
+    reason: '你的执行力、侠义、文心都在线：既能打硬仗，又写得下"三十功名尘与土"，还愿意为一句承诺扛到底。',
+    edge: '你的隐藏优势是"扛事"：天塌下来的时候，你是那个先顶上去的人。',
+    egg: '岳飞背上刺的字，正史没有明确记载"精忠报国"四个字，但"尽忠报国"见于《宋史》。他死时三十九岁，罪名是"莫须有"。',
+    share: '我测出来是岳飞：认准的事，刀架在脖子上也不改。'
+  },
+  {
+    id: 'huoqubing', name: '霍去病', alias: '冠军侯', era: '西汉', type: 'general',
+    tags: ['少年气', '天赋型选手', '不按常理'],
+    vector: { m: 4, j: 5, w: 1, x: 8, s: 5, b: 10, y: 1 },
+    quote: '年轻不是缺点，是我还没输过。',
+    traits: '你敢想敢干，讨厌按部就班。你学东西快，出手果断，常常用别人想不到的方式解决问题。你不太在意资历，也不太会照顾所有人的情绪。',
+    reason: '你的执行力与侠义都高，统御也不低，诗情有一些、隐逸极低：你更像那个十八岁上战场、把匈奴追到狼居胥山的少年将军。',
+    edge: '你的隐藏优势是"速度"：别人还在准备，你已经打完收工。',
+    egg: '皇帝想教霍去病兵法，他说"顾方略何如耳，不至学古兵法"。皇帝给他修宅子，他说"匈奴未灭，无以家为也"。',
+    share: '我测出来是霍去病：少年意气，封狼居胥。'
+  },
+  {
+    id: 'taoyuanming', name: '陶渊明', alias: '五柳先生', era: '东晋', type: 'hermit',
+    tags: ['松弛感', '自洽', '不好惹的老实人'],
+    vector: { m: 3, j: 1, w: 6, x: 4, s: 8, b: 4, y: 10 },
+    quote: '我不是躺平，我只是把日子过成了自己想要的样子。',
+    traits: '你看起来随和，其实底线很清楚。你不喜欢被安排，也不羡慕别人的热闹。你能把简单的生活过得有滋味，种花、做饭、发呆都算正事。',
+    reason: '你的隐逸与诗情都很高，文心也不低，但统御、执行偏弱。你更愿意守一方小院，也不愿为了五斗米把自己拧巴了。',
+    edge: '你的隐藏优势是"自洽"：你不太需要别人的认可，也能把日子过下去。',
+    egg: '陶渊明做了八十多天彭泽令，上级派督邮来检查，下属说"应束带见之"，他叹气说"我不能为五斗米折腰，拳拳事乡里小人邪"，当场辞官回家。',
+    share: '我测出来是陶渊明：不卷了，回家种花。'
+  },
+  {
+    id: 'zhuangzi', name: '庄子', alias: '南华真人', era: '战国', type: 'hermit',
+    tags: ['想得开', '脑洞大', '人间观察员'],
+    vector: { m: 9, j: 1, w: 9, x: 2, s: 7, b: 2, y: 9 },
+    quote: '你以为我在发呆，其实我在想蝴蝶是不是也在想我。',
+    traits: '你想得深，也想得开。你不太按世俗的尺子量自己，喜欢追问事情背后的道理。你有点懒，但懒得很高级：不想把力气花在没意思的争抢上。',
+    reason: '你的隐逸、文心、诗情都很高，谋略也不低。你不是逃避世界，而是站得远一点，把世界看成一个可以琢磨的玩意儿。',
+    edge: '你的隐藏优势是"换个角度"：别人钻牛角尖的时候，你能一句话把问题整个翻过来。',
+    egg: '庄子妻子去世，惠子去吊唁，看见他叉开腿坐在地上敲着盆唱歌。惠子骂他，他说：她本来就没有生命，如今又回到天地之间，我哭什么。',
+    share: '我测出来是庄子：人间很吵，我先梦个蝶。'
+  },
+  {
+    id: 'linbu', name: '林逋', alias: '和靖先生', era: '北宋', type: 'hermit',
+    tags: ['清冷', '精神洁癖', '自给自足'],
+    vector: { m: 2, j: 1, w: 9, x: 2, s: 5, b: 2, y: 10 },
+    quote: '不是不需要人，是大多数热闹，配不上我的安静。',
+    traits: '你边界感强，宁缺毋滥。你不爱解释，也不爱凑合，对人对事都有自己的标准。你享受独处，能在很小的事情里找到乐趣。别人觉得你孤，你觉得刚好。',
+    reason: '你的隐逸极高，诗情与文心也不低，但侠义、统御、执行都偏弱。你更像那个在西湖边种梅养鹤、二十年不入城市的林逋。',
+    edge: '你的隐藏优势是"专注"：没有社交消耗，你能在自己在意的事上沉得很深。',
+    egg: '林逋隐居杭州孤山，种梅养鹤，人称"梅妻鹤子"。他写"疏影横斜水清浅，暗香浮动月黄昏"，据说写完就把稿子扔了，压根没想靠它出名。',
+    share: '我测出来是林逋：梅妻鹤子，闲人免进。'
+  }
+];
+
+
+/* 评分引擎：七维归一化 + 人物画像余弦匹配 */
+(function (global) {
+  'use strict';
+
+  var DIM_KEYS = ['m', 'j', 'w', 'x', 's', 'b', 'y'];
+
+  var DIM_META = [
+    { key: 'm', name: '谋略', desc: '洞察 · 推演 · 布局' },
+    { key: 'j', name: '统御', desc: '决断 · 主导 · 担当' },
+    { key: 'w', name: '文心', desc: '思考 · 审美 · 表达' },
+    { key: 'x', name: '侠义', desc: '热血 · 义气 · 行动' },
+    { key: 's', name: '诗情', desc: '感受 · 浪漫 · 想象' },
+    { key: 'b', name: '执行', desc: '自律 · 韧性 · 落地' },
+    { key: 'y', name: '隐逸', desc: '独处 · 淡泊 · 自洽' }
+  ];
+
+  var TYPE_BY_DIM = {
+    m: 'strategist',
+    j: 'ruler',
+    w: 'scholar',
+    x: 'knight',
+    s: 'poet',
+    b: 'general',
+    y: 'hermit'
+  };
+
+  function clamp(n, min, max) {
+    return Math.max(min, Math.min(max, n));
+  }
+
+  function zeroScores() {
+    var out = {};
+    DIM_KEYS.forEach(function (k) { out[k] = 0; });
+    return out;
+  }
+
+  /* 每个维度的理论满分：逐题取该维最高选项分后求和
+     这样即使各维选项数量不同，也能换算成可比较的 0-100 分 */
+  function computeMaxPossible(questions) {
+    var max = zeroScores();
+    questions.forEach(function (q) {
+      DIM_KEYS.forEach(function (k) {
+        var best = 0;
+        q.o.forEach(function (o) {
+          var v = (o.s && o.s[k]) || 0;
+          if (v > best) best = v;
+        });
+        max[k] += best;
+      });
+    });
+    return max;
+  }
+
+  function normalize(raw, maxPossible) {
+    var out = {};
+    DIM_KEYS.forEach(function (k) {
+      var denom = maxPossible[k] || 1;
+      out[k] = clamp((raw[k] / denom) * 100, 0, 100);
+    });
+    return out;
+  }
+
+  function addOptionScore(target, option) {
+    if (!option || !option.s) return;
+    Object.keys(option.s).forEach(function (k) {
+      if (k in target) target[k] += option.s[k];
+    });
+  }
+
+  function cosine(a, b) {
+    var dot = 0, na = 0, nb = 0;
+    DIM_KEYS.forEach(function (k) {
+      var av = a[k] || 0;
+      var bv = b[k] || 0;
+      dot += av * bv;
+      na += av * av;
+      nb += bv * bv;
+    });
+    if (!na || !nb) return 0;
+    return dot / (Math.sqrt(na) * Math.sqrt(nb));
+  }
+
+  /* 标准化形状：只看“哪几维相对突出”，抵消题目分值密度差异 */
+  function zScores(vector) {
+    var vals = DIM_KEYS.map(function (k) { return vector[k] || 0; });
+    var mean = vals.reduce(function (a, b) { return a + b; }, 0) / DIM_KEYS.length;
+    var variance = vals.reduce(function (a, b) {
+      return a + (b - mean) * (b - mean);
+    }, 0) / DIM_KEYS.length;
+    var sd = Math.sqrt(variance);
+    var out = {};
+    DIM_KEYS.forEach(function (k, i) {
+      out[k] = sd ? (vals[i] - mean) / sd : 0;
+    });
+    return out;
+  }
+
+  function personVector(person) {
+    var out = {};
+    DIM_KEYS.forEach(function (k) {
+      out[k] = (person.vector[k] || 0) / 10;
+    });
+    return out;
+  }
+
+  /* 把余弦值映射成人话里的“契合度”，避免清一色 95%+ */
+  function toDisplaySimilarity(cos) {
+    var t = clamp((cos - 0.35) / 0.6, 0, 1);
+    return Math.round(52 + 46 * t);
+  }
+
+  /* answers: 每题选中的选项下标数组（长度应与题目数一致） */
+  function scoreAnswers(answers, questions, people) {
+    var raw = zeroScores();
+    var answered = 0;
+
+    questions.forEach(function (q, i) {
+      var idx = answers[i];
+      if (typeof idx === 'number' && q.o[idx]) {
+        addOptionScore(raw, q.o[idx]);
+        answered += 1;
+      }
+    });
+
+    var maxPossible = computeMaxPossible(questions);
+    var scores = normalize(raw, maxPossible);
+    var userShape = zScores(scores);
+
+    var ranked = people.map(function (p) {
+      var sim = cosine(userShape, zScores(p.vector));
+      return {
+        person: p,
+        score: sim,
+        similarity: toDisplaySimilarity(sim)
+      };
+    }).sort(function (a, b) {
+      if (b.score !== a.score) return b.score - a.score;
+      return a.person.id < b.person.id ? -1 : 1;
+    });
+
+    var top = ranked.slice(0, 3);
+    var topDim = DIM_KEYS.slice().sort(function (a, b) {
+      return scores[b] - scores[a];
+    })[0];
+
+    return {
+      raw: raw,
+      scores: scores,
+      top: top,
+      person: top[0].person,
+      similarity: top[0].similarity,
+      topDim: topDim,
+      topType: TYPE_BY_DIM[topDim],
+      answered: answered
+    };
+  }
+
+  /* 把结果整理成分享文案 */
+  function buildShareText(result) {
+    var p = result.person;
+    var typeName = global.SOUL_TYPES[p.type].name;
+    return [
+      '【我的灵魂历史人物：' + p.name + ' · ' + typeName + '】',
+      '“' + p.quote + '”',
+      '灵魂契合度 ' + result.similarity + '%｜' + p.tags.join(' / '),
+      '—— 测测你的灵魂对应哪位中国历史人物'
+    ].join('\n');
+  }
+
+  global.SoulEngine = {
+    DIM_KEYS: DIM_KEYS,
+    DIM_META: DIM_META,
+    TYPE_BY_DIM: TYPE_BY_DIM,
+    computeMaxPossible: computeMaxPossible,
+    normalize: normalize,
+    cosine: cosine,
+    scoreAnswers: scoreAnswers,
+    buildShareText: buildShareText
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+
+/* 拼豆画风像素小人
+ * 20 × 24 网格，每个像素渲染为一颗带高光的圆珠（拼豆质感）。
+ * 人物由发型、帽子、胡须、道具、披风与配色组合而成。
+ */
+(function (global) {
+  'use strict';
+
+  var W = 20;
+  var H = 24;
+
+  var DEFAULT_PALETTE = {
+    skin: '#f2c9a4',
+    skinDark: '#d8a67e',
+    hair: '#33261e',
+    hairDark: '#241a14',
+    eye: '#2b211b',
+    mouth: '#8f4a3a',
+    blush: '#e89a8a',
+    boot: '#5a4632',
+    robe: '#e8e0cf',
+    robeDark: '#cbbfa8',
+    trim: '#8a9a7a',
+    hat: '#e0d6bf',
+    hatDark: '#b8a988',
+    prop: '#d6c7a3',
+    propDark: '#a99160',
+    cape: '#7a3f34',
+    gold: '#d4a94e'
+  };
+
+  var CHARACTERS = {
+    zhugeliang: {
+      hat: 'scholar', hair: 'bun', beard: 'goatee', prop: 'fan', cape: false,
+      palette: {
+        robe: '#f3ecdb', robeDark: '#d9cdb2', trim: '#7f9479',
+        hat: '#e8dec6', hatDark: '#bfae8d',
+        prop: '#d9cba8', propDark: '#a99160'
+      }
+    },
+    zhangliang: {
+      hat: 'scholar', hair: 'bun', beard: 'none', prop: 'scroll', cape: false,
+      palette: {
+        robe: '#ded3e4', robeDark: '#bfb0c9', trim: '#8d7fa0',
+        hat: '#cfc4d6', hatDark: '#a99bb5',
+        prop: '#efe3c8', propDark: '#bfa878'
+      }
+    },
+    liubowen: {
+      hat: 'scholar', hair: 'bun', beard: 'long', prop: 'scroll', cape: false,
+      palette: {
+        robe: '#c8d2cf', robeDark: '#a6b4b0', trim: '#6f8580',
+        hat: '#3c4a46', hatDark: '#2c3835',
+        prop: '#efe3c8', propDark: '#bfa878'
+      }
+    },
+    qinshihuang: {
+      hat: 'emperor', hair: 'none', beard: 'none', prop: 'sword', cape: true,
+      palette: {
+        robe: '#45403a', robeDark: '#332f2b', trim: '#c9a24a',
+        hat: '#2f2b27', hatDark: '#211e1b',
+        prop: '#cfc8ba', propDark: '#8e877b', cape: '#6d3a2e', gold: '#d8b25a'
+      }
+    },
+    wuzetian: {
+      hat: 'empress', hair: 'lady', beard: 'none', prop: 'seal', cape: true,
+      palette: {
+        robe: '#b9443f', robeDark: '#96322f', trim: '#d8b25a',
+        hat: '#d8b25a', hatDark: '#a5762e',
+        prop: '#8fae9a', propDark: '#5f7a68',
+        cape: '#8c3a3a', gold: '#e2c06a'
+      }
+    },
+    tangtaizong: {
+      hat: 'crown', hair: 'bun', beard: 'short', prop: 'scroll', cape: true,
+      palette: {
+        robe: '#e0b84f', robeDark: '#bd9638', trim: '#a5762e',
+        hat: '#d8b25a', hatDark: '#b08a35',
+        prop: '#f3e6c8', propDark: '#c2a878', cape: '#8c5a3a'
+      }
+    },
+    sushi: {
+      hat: 'scholar', hair: 'bun', beard: 'long', prop: 'wine', cape: false,
+      palette: {
+        robe: '#b9a284', robeDark: '#95805f', trim: '#6f7d5c',
+        hat: '#8d7a5c', hatDark: '#6c5b40',
+        prop: '#88a3a0', propDark: '#5f7a77'
+      }
+    },
+    wangyangming: {
+      hat: 'scholar', hair: 'bun', beard: 'short', prop: 'scroll', cape: false,
+      palette: {
+        robe: '#e7e8e2', robeDark: '#c3c8c2', trim: '#5f7f7a',
+        hat: '#3f5a56', hatDark: '#2d423f',
+        prop: '#efe3c8', propDark: '#bfa878'
+      }
+    },
+    liqingzhao: {
+      hat: 'lady', hair: 'none', beard: 'none', prop: 'brush', cape: false,
+      palette: {
+        robe: '#e8bcc8', robeDark: '#c893a3', trim: '#a56075',
+        hat: '#33261e', hatDark: '#241a14',
+        prop: '#c9a24a', propDark: '#8e6a2c', blush: '#e78f87'
+      }
+    },
+    libai: {
+      hat: 'poet', hair: 'bun', beard: 'none', prop: 'wine', cape: false,
+      palette: {
+        robe: '#dfe6e4', robeDark: '#b9c6c2', trim: '#6f8f8a',
+        hat: '#3f5f5a', hatDark: '#2c4642',
+        prop: '#88a3a0', propDark: '#5f7a77'
+      }
+    },
+    dufu: {
+      hat: 'scholar', hair: 'bun', beard: 'short', prop: 'scroll', cape: false,
+      palette: {
+        robe: '#aab6bd', robeDark: '#87959d', trim: '#5f7078',
+        hat: '#5c6b72', hatDark: '#46545a',
+        prop: '#efe3c8', propDark: '#bfa878'
+      }
+    },
+    wangwei: {
+      hat: 'scholar', hair: 'bun', beard: 'short', prop: 'qin', cape: false,
+      palette: {
+        robe: '#a9c0ad', robeDark: '#87a18c', trim: '#5c7a62',
+        hat: '#4f6a57', hatDark: '#3a5142',
+        prop: '#b98a52', propDark: '#8a6236'
+      }
+    },
+    jingke: {
+      hat: 'knight', hair: 'bun', beard: 'none', prop: 'dagger', cape: true,
+      palette: {
+        robe: '#4b4440', robeDark: '#37312e', trim: '#b9543f',
+        hat: '#b9543f', hatDark: '#8f3c2c',
+        prop: '#d8d1c2', propDark: '#8e877b', cape: '#7a3a30'
+      }
+    },
+    guojie: {
+      hat: 'knight', hair: 'bun', beard: 'short', prop: 'sword', cape: false,
+      palette: {
+        robe: '#9c7f5f', robeDark: '#7d6347', trim: '#5f4a32',
+        hat: '#5f4a32', hatDark: '#463522',
+        prop: '#d8d1c2', propDark: '#8e877b'
+      }
+    },
+    nieyinniang: {
+      hat: 'lady', hair: 'none', beard: 'none', prop: 'dagger', cape: true,
+      palette: {
+        robe: '#4f5f6e', robeDark: '#3b4854', trim: '#8a9a8a',
+        hat: '#2f2620', hatDark: '#241a14',
+        prop: '#d8d1c2', propDark: '#8e877b', cape: '#3a4a56'
+      }
+    },
+    hanxin: {
+      hat: 'general', hair: 'none', beard: 'none', prop: 'spear', cape: true,
+      palette: {
+        robe: '#b8c2ca', robeDark: '#93a0aa', trim: '#d8b25a',
+        hat: '#8f9ba5', hatDark: '#6d7983',
+        prop: '#b98a52', propDark: '#8a6236', cape: '#5f6d78'
+      }
+    },
+    yuefei: {
+      hat: 'general', hair: 'none', beard: 'short', prop: 'spear', cape: true,
+      palette: {
+        robe: '#b9543f', robeDark: '#963f2f', trim: '#d8b25a',
+        hat: '#8f9ba5', hatDark: '#6d7983',
+        prop: '#b98a52', propDark: '#8a6236', cape: '#8c3a2c'
+      }
+    },
+    huoqubing: {
+      hat: 'general', hair: 'none', beard: 'none', prop: 'bow', cape: true,
+      palette: {
+        robe: '#d8b25a', robeDark: '#b08a35', trim: '#8a6a2c',
+        hat: '#c9a24a', hatDark: '#9a7a32',
+        prop: '#b98a52', propDark: '#8a6236', cape: '#8c5a3a'
+      }
+    },
+    taoyuanming: {
+      hat: 'hermit', hair: 'bun', beard: 'short', prop: 'flower', cape: false,
+      palette: {
+        robe: '#aebc8f', robeDark: '#8e9c72', trim: '#6f7d52',
+        hat: '#c9b98a', hatDark: '#a99a70',
+        prop: '#d8b25a', propDark: '#8a7a3a'
+      }
+    },
+    zhuangzi: {
+      hat: 'hermit', hair: 'bun', beard: 'long', prop: 'butterfly', cape: false,
+      palette: {
+        robe: '#d9d5c8', robeDark: '#b8b3a4', trim: '#8a9a8a',
+        hat: '#b8b3a4', hatDark: '#958f80',
+        prop: '#8aa6c2', propDark: '#5f7a96'
+      }
+    },
+    linbu: {
+      hat: 'hermit', hair: 'bun', beard: 'none', prop: 'plum', cape: false,
+      palette: {
+        robe: '#e6e2d6', robeDark: '#c4bda9', trim: '#8a9a8a',
+        hat: '#d9d2c2', hatDark: '#b3aa95',
+        prop: '#b9543f', propDark: '#6f5a42'
+      }
+    }
+  };
+
+  function shade(hex, amount) {
+    var n = parseInt(hex.slice(1), 16);
+    var r = Math.min(255, Math.max(0, (n >> 16) + amount));
+    var g = Math.min(255, Math.max(0, ((n >> 8) & 0xff) + amount));
+    var b = Math.min(255, Math.max(0, (n & 0xff) + amount));
+    return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+  }
+
+  function makeGrid() {
+    var grid = [];
+    for (var y = 0; y < H; y++) {
+      grid.push(new Array(W).fill(null));
+    }
+    return grid;
+  }
+
+  function put(grid, x, y, key) {
+    if (x >= 0 && x < W && y >= 0 && y < H) grid[y][x] = key;
+  }
+
+  function rect(grid, x0, y0, x1, y1, key) {
+    for (var y = y0; y <= y1; y++) {
+      for (var x = x0; x <= x1; x++) put(grid, x, y, key);
+    }
+  }
+
+  function drawBeard(grid, cfg) {
+    if (cfg.beard === 'goatee') {
+      put(grid, 9, 8, 'hair');
+      put(grid, 10, 8, 'hair');
+    } else if (cfg.beard === 'short') {
+      put(grid, 9, 8, 'hair');
+      put(grid, 10, 8, 'hair');
+      put(grid, 8, 8, 'hair');
+      put(grid, 11, 8, 'hair');
+    } else if (cfg.beard === 'long') {
+      put(grid, 8, 8, 'hair');
+      put(grid, 11, 8, 'hair');
+      put(grid, 9, 8, 'hair');
+      put(grid, 10, 8, 'hair');
+      put(grid, 9, 9, 'hair');
+      put(grid, 10, 9, 'hair');
+    }
+  }
+
+  function drawHat(grid, cfg) {
+    var hat = cfg.hat;
+    if (!hat || hat === 'none') return;
+
+    if (hat === 'scholar') {
+      rect(grid, 5, 0, 14, 1, 'hat');
+      put(grid, 5, 2, 'hatDark');
+      put(grid, 6, 2, 'hatDark');
+      put(grid, 13, 2, 'hatDark');
+      put(grid, 14, 2, 'hatDark');
+      rect(grid, 14, 3, 15, 5, 'hatDark');
+    } else if (hat === 'poet') {
+      rect(grid, 5, 0, 14, 1, 'hat');
+      rect(grid, 6, 1, 13, 2, 'hat');
+      rect(grid, 14, 2, 15, 5, 'hatDark');
+    } else if (hat === 'crown') {
+      rect(grid, 6, 0, 13, 1, 'hat');
+      put(grid, 5, 1, 'hat');
+      put(grid, 14, 1, 'hat');
+      put(grid, 8, 0, 'gold');
+      put(grid, 11, 0, 'gold');
+      put(grid, 5, 2, 'hatDark');
+      put(grid, 6, 2, 'hatDark');
+      put(grid, 13, 2, 'hatDark');
+      put(grid, 14, 2, 'hatDark');
+    } else if (hat === 'emperor') {
+      rect(grid, 4, 0, 15, 0, 'hatDark');
+      put(grid, 5, 1, 'gold');
+      put(grid, 8, 1, 'gold');
+      put(grid, 11, 1, 'gold');
+      put(grid, 14, 1, 'gold');
+      put(grid, 6, 2, 'gold');
+      put(grid, 9, 2, 'gold');
+      put(grid, 12, 2, 'gold');
+      put(grid, 15, 2, 'gold');
+    } else if (hat === 'general') {
+      rect(grid, 5, 0, 14, 2, 'hat');
+      rect(grid, 4, 2, 5, 4, 'hatDark');
+      rect(grid, 14, 2, 15, 4, 'hatDark');
+      put(grid, 9, 0, 'trim');
+      put(grid, 10, 0, 'trim');
+      put(grid, 9, 1, 'gold');
+      put(grid, 10, 1, 'gold');
+    } else if (hat === 'knight') {
+      rect(grid, 5, 2, 14, 2, 'hat');
+      rect(grid, 14, 3, 16, 5, 'hatDark');
+    } else if (hat === 'hermit') {
+      rect(grid, 7, 0, 12, 0, 'hat');
+      rect(grid, 5, 1, 14, 1, 'hat');
+      rect(grid, 5, 2, 14, 2, 'hatDark');
+    } else if (hat === 'empress') {
+      rect(grid, 6, 0, 13, 1, 'hat');
+      put(grid, 5, 0, 'hat');
+      put(grid, 14, 0, 'hat');
+      put(grid, 5, 1, 'hatDark');
+      put(grid, 14, 1, 'hatDark');
+      put(grid, 9, 0, 'prop');
+      put(grid, 10, 0, 'prop');
+      put(grid, 7, 0, 'gold');
+      put(grid, 12, 0, 'gold');
+      put(grid, 4, 1, 'gold');
+      put(grid, 15, 1, 'gold');
+      put(grid, 4, 2, 'gold');
+      put(grid, 15, 2, 'gold');
+      put(grid, 4, 3, 'propDark');
+      put(grid, 15, 3, 'propDark');
+    } else if (hat === 'lady') {
+      rect(grid, 5, 0, 14, 1, 'hair');
+      put(grid, 5, 1, 'hair');
+      put(grid, 14, 1, 'hair');
+      put(grid, 4, 2, 'gold');
+      put(grid, 15, 2, 'gold');
+      rect(grid, 14, 3, 15, 5, 'gold');
+    }
+  }
+
+  function drawProp(grid, cfg) {
+    var prop = cfg.prop;
+    if (!prop) return;
+    var y;
+
+    if (prop === 'fan') {
+      rect(grid, 16, 8, 18, 11, 'prop');
+      put(grid, 16, 8, 'propDark');
+      put(grid, 18, 8, 'propDark');
+      put(grid, 17, 8, 'gold');
+      put(grid, 15, 12, 'propDark');
+      put(grid, 16, 13, 'propDark');
+      put(grid, 17, 14, 'propDark');
+    } else if (prop === 'sword') {
+      for (y = 8; y <= 16; y++) put(grid, 17, y, 'prop');
+      put(grid, 16, 13, 'gold');
+      put(grid, 18, 13, 'gold');
+      put(grid, 17, 7, 'gold');
+      put(grid, 17, 17, 'propDark');
+    } else if (prop === 'spear') {
+      for (y = 2; y <= 20; y++) put(grid, 18, y, 'propDark');
+      put(grid, 18, 1, 'prop');
+      put(grid, 17, 2, 'prop');
+      put(grid, 19, 2, 'prop');
+      put(grid, 18, 3, 'prop');
+    } else if (prop === 'scroll') {
+      rect(grid, 16, 12, 19, 14, 'prop');
+      put(grid, 15, 12, 'gold');
+      put(grid, 15, 14, 'gold');
+      put(grid, 16, 13, 'propDark');
+      put(grid, 18, 13, 'propDark');
+    } else if (prop === 'wine') {
+      rect(grid, 16, 12, 18, 15, 'prop');
+      put(grid, 15, 13, 'propDark');
+      put(grid, 15, 14, 'propDark');
+      put(grid, 17, 11, 'gold');
+      put(grid, 16, 16, 'propDark');
+      put(grid, 17, 16, 'propDark');
+    } else if (prop === 'dagger') {
+      put(grid, 16, 11, 'prop');
+      put(grid, 16, 12, 'prop');
+      put(grid, 16, 13, 'prop');
+      put(grid, 15, 13, 'gold');
+      put(grid, 17, 13, 'gold');
+      put(grid, 16, 14, 'propDark');
+      put(grid, 17, 12, 'propDark');
+    } else if (prop === 'bow') {
+      for (y = 7; y <= 16; y++) put(grid, 18, y, 'propDark');
+      put(grid, 19, 7, 'prop');
+      put(grid, 19, 16, 'prop');
+      for (y = 8; y <= 15; y++) put(grid, 17, y, 'prop');
+      put(grid, 19, 11, 'propDark');
+    } else if (prop === 'flower') {
+      put(grid, 17, 11, 'gold');
+      put(grid, 16, 12, 'prop');
+      put(grid, 18, 12, 'prop');
+      put(grid, 17, 12, 'gold');
+      put(grid, 17, 13, 'prop');
+      put(grid, 17, 14, 'propDark');
+      put(grid, 17, 15, 'propDark');
+      put(grid, 17, 16, 'propDark');
+    } else if (prop === 'butterfly') {
+      put(grid, 16, 6, 'propDark');
+      put(grid, 18, 6, 'propDark');
+      rect(grid, 15, 7, 16, 9, 'prop');
+      rect(grid, 18, 7, 19, 9, 'prop');
+      put(grid, 17, 7, 'propDark');
+      put(grid, 17, 8, 'propDark');
+      put(grid, 17, 9, 'propDark');
+    } else if (prop === 'plum') {
+      for (y = 8; y <= 14; y++) put(grid, 18, y, 'propDark');
+      put(grid, 17, 9, 'prop');
+      put(grid, 18, 9, 'prop');
+      put(grid, 19, 10, 'prop');
+      put(grid, 19, 11, 'prop');
+      put(grid, 17, 12, 'prop');
+      put(grid, 18, 12, 'prop');
+    } else if (prop === 'brush') {
+      put(grid, 18, 7, 'gold');
+      rect(grid, 18, 8, 18, 11, 'propDark');
+      put(grid, 18, 12, 'prop');
+      put(grid, 19, 12, 'prop');
+    } else if (prop === 'qin') {
+      rect(grid, 14, 16, 19, 17, 'prop');
+      put(grid, 15, 17, 'propDark');
+      put(grid, 17, 17, 'propDark');
+      put(grid, 19, 17, 'propDark');
+    } else if (prop === 'seal') {
+      rect(grid, 16, 12, 18, 15, 'prop');
+      put(grid, 16, 12, 'propDark');
+      put(grid, 18, 12, 'propDark');
+      put(grid, 16, 15, 'propDark');
+      put(grid, 18, 15, 'propDark');
+      put(grid, 17, 11, 'gold');
+      put(grid, 17, 13, 'gold');
+    }
+  }
+
+  function buildGrid(cfg) {
+    var grid = makeGrid();
+
+    if (cfg.cape) {
+      rect(grid, 2, 9, 3, 17, 'cape');
+      rect(grid, 16, 9, 17, 17, 'cape');
+      rect(grid, 5, 9, 14, 9, 'cape');
+    }
+
+    rect(grid, 6, 18, 8, 20, 'robeDark');
+    rect(grid, 11, 18, 13, 20, 'robeDark');
+    rect(grid, 6, 21, 8, 21, 'boot');
+    rect(grid, 11, 21, 13, 21, 'boot');
+
+    rect(grid, 5, 9, 14, 17, 'robe');
+    for (var y = 10; y <= 14; y++) put(grid, 10, y, 'robeDark');
+    rect(grid, 5, 17, 14, 17, 'robeDark');
+    rect(grid, 5, 15, 14, 15, 'trim');
+
+    rect(grid, 3, 10, 4, 14, 'robe');
+    rect(grid, 15, 10, 16, 14, 'robe');
+    put(grid, 3, 15, 'skin');
+    put(grid, 4, 15, 'skin');
+    put(grid, 15, 15, 'skin');
+    put(grid, 16, 15, 'skin');
+
+    rect(grid, 6, 2, 13, 8, 'skin');
+    put(grid, 6, 2, null);
+    put(grid, 13, 2, null);
+    put(grid, 6, 8, null);
+    put(grid, 13, 8, null);
+
+    put(grid, 5, 5, 'skin');
+    put(grid, 5, 6, 'skin');
+    put(grid, 14, 5, 'skin');
+    put(grid, 14, 6, 'skin');
+
+    rect(grid, 6, 1, 13, 2, 'hair');
+    put(grid, 5, 2, 'hair');
+    put(grid, 5, 3, 'hair');
+    put(grid, 5, 4, 'hair');
+    put(grid, 14, 2, 'hair');
+    put(grid, 14, 3, 'hair');
+    put(grid, 14, 4, 'hair');
+
+    if (cfg.hair === 'bun') {
+      rect(grid, 8, 0, 11, 0, 'hair');
+    } else if (cfg.hair === 'lady') {
+      rect(grid, 4, 2, 4, 5, 'hair');
+      rect(grid, 15, 2, 15, 5, 'hair');
+    }
+
+    put(grid, 8, 5, 'eye');
+    put(grid, 11, 5, 'eye');
+    put(grid, 7, 6, 'blush');
+    put(grid, 12, 6, 'blush');
+    put(grid, 9, 7, 'mouth');
+    put(grid, 10, 7, 'mouth');
+
+    drawBeard(grid, cfg);
+    drawHat(grid, cfg);
+    drawProp(grid, cfg);
+
+    return grid;
+  }
+
+  function paletteOf(cfg) {
+    var out = {};
+    for (var key in DEFAULT_PALETTE) out[key] = DEFAULT_PALETTE[key];
+    if (cfg && cfg.palette) {
+      for (var k in cfg.palette) out[k] = cfg.palette[k];
+    }
+    return out;
+  }
+
+  function getConfig(id) {
+    return CHARACTERS[id] || CHARACTERS.zhugeliang;
+  }
+
+  function renderSvg(id) {
+    var grid = buildGrid(getConfig(id));
+    var pal = paletteOf(getConfig(id));
+    var parts = ['<svg viewBox="0 0 20 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">'];
+
+    for (var y = 0; y < H; y++) {
+      for (var x = 0; x < W; x++) {
+        var key = grid[y][x];
+        if (!key) continue;
+        var color = pal[key] || pal.robe;
+        parts.push(
+          '<circle cx="' + (x + 0.5).toFixed(2) + '" cy="' + (y + 0.52).toFixed(2) +
+          '" r="0.49" fill="' + shade(color, -14) + '"/>'
+        );
+        parts.push(
+          '<circle cx="' + (x + 0.44).toFixed(2) + '" cy="' + (y + 0.45).toFixed(2) +
+          '" r="0.38" fill="' + color + '"/>'
+        );
+      }
+    }
+
+    parts.push('</svg>');
+    return parts.join('');
+  }
+
+  function drawCanvas(ctx, id, ox, oy, cell) {
+    var grid = buildGrid(getConfig(id));
+    var pal = paletteOf(getConfig(id));
+
+    for (var y = 0; y < H; y++) {
+      for (var x = 0; x < W; x++) {
+        var key = grid[y][x];
+        if (!key) continue;
+        var color = pal[key] || pal.robe;
+
+        ctx.fillStyle = shade(color, -14);
+        ctx.beginPath();
+        ctx.arc(ox + (x + 0.5) * cell, oy + (y + 0.52) * cell, cell * 0.49, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(ox + (x + 0.44) * cell, oy + (y + 0.45) * cell, cell * 0.38, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
+
+  global.SoulPixel = {
+    W: W,
+    H: H,
+    characters: CHARACTERS,
+    getConfig: getConfig,
+    render: renderSvg,
+    draw: drawCanvas
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>/* 交互与渲染 */
+(function () {
+  'use strict';
+
+  var questions = window.SOUL_QUESTIONS;
+  var people = window.SOUL_PEOPLE;
+  var types = window.SOUL_TYPES;
+  var engine = window.SoulEngine;
+
+  var state = {
+    index: 0,
+    answers: [],
+    result: null,
+    locked: false
+  };
+
+  var $ = function (sel) { return document.querySelector(sel); };
+  var screens = {
+    home: $('#screen-home'),
+    quiz: $('#screen-quiz'),
+    result: $('#screen-result')
+  };
+
+  var toastTimer = null;
+  var advanceTimer = null;
+
+  function pad2(n) {
+    return n < 10 ? '0' + n : String(n);
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function showScreen(name) {
+    Object.keys(screens).forEach(function (key) {
+      screens[key].classList.toggle('is-active', key === name);
+    });
+    window.scrollTo(0, 0);
+  }
+
+  function showToast(message) {
+    var el = $('#toast');
+    el.textContent = message;
+    el.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      el.classList.remove('is-visible');
+    }, 2200);
+  }
+
+  /* ---------- 答题 ---------- */
+  function startQuiz() {
+    state.index = 0;
+    state.answers = new Array(questions.length).fill(null);
+    state.result = null;
+    state.locked = false;
+    document.title = '测测你的灵魂对应哪位中国历史人物';
+    renderQuestion();
+    showScreen('quiz');
+  }
+
+  function renderQuestion() {
+    var q = questions[state.index];
+    var keys = ['甲', '乙', '丙', '丁'];
+
+    $('#q-index').textContent = pad2(state.index + 1);
+    $('#q-kicker').textContent = '第 ' + (state.index + 1) + ' 题';
+    $('#q-title').textContent = q.q;
+
+    var list = $('#options');
+    list.innerHTML = '';
+
+    q.o.forEach(function (option, i) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'option' + (state.answers[state.index] === i ? ' is-selected' : '');
+      btn.style.setProperty('--i', i);
+      btn.setAttribute('aria-label', '选项 ' + keys[i] + '：' + option.t);
+      btn.innerHTML = '<span class="opt-key">' + keys[i] + '</span><span class="opt-text"></span>';
+      btn.querySelector('.opt-text').textContent = option.t;
+      btn.addEventListener('click', function () { choose(i); });
+      list.appendChild(btn);
+    });
+
+    var pct = ((state.index + 1) / questions.length) * 100;
+    $('#progress-bar').style.width = pct + '%';
+    $('.progress-track').setAttribute('aria-valuenow', state.index + 1);
+    $('#btn-prev').hidden = state.index === 0;
+  }
+
+  function refreshCardAnimation() {
+    var card = $('#question-card');
+    card.style.animation = 'none';
+    void card.offsetWidth;
+    card.style.animation = '';
+  }
+
+  function transitionTo(index) {
+    var card = $('#question-card');
+    card.classList.add('is-leaving');
+    setTimeout(function () {
+      state.index = index;
+      card.classList.remove('is-leaving');
+      renderQuestion();
+      refreshCardAnimation();
+      window.scrollTo(0, 0);
+    }, 190);
+  }
+
+  function nextQuestion() {
+    if (state.index >= questions.length - 1) {
+      finish();
+      return;
+    }
+    transitionTo(state.index + 1);
+  }
+
+  function prevQuestion() {
+    if (state.index === 0 || state.locked) return;
+    transitionTo(state.index - 1);
+  }
+
+  function choose(index) {
+    if (state.locked) return;
+    var options = questions[state.index].o;
+    if (!options[index]) return;
+
+    state.answers[state.index] = index;
+    state.locked = true;
+
+    var nodes = document.querySelectorAll('.option');
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].classList.toggle('is-selected', i === index);
+    }
+
+    advanceTimer = setTimeout(function () {
+      advanceTimer = null;
+      state.locked = false;
+      nextQuestion();
+    }, 380);
+  }
+
+  /* ---------- 结果 ---------- */
+  function finish() {
+    var missing = state.answers.indexOf(null);
+    if (missing !== -1) {
+      state.index = missing;
+      renderQuestion();
+      showToast('还有题目没有作答');
+      return;
+    }
+
+    var result = engine.scoreAnswers(state.answers, questions, people);
+    state.result = result;
+    renderResult(result);
+    document.title = '我测出来是' + result.person.name + '｜灵魂历史人物测试';
+    showScreen('result');
+  }
+
+  function renderResult(result) {
+    var p = result.person;
+    var type = types[p.type];
+
+    $('#sim-value').textContent = result.similarity;
+
+    var portrait = $('#pixel-portrait');
+    var seal = $('#result-seal');
+    seal.textContent = type.seal;
+    if (window.SoulPixel) {
+      portrait.innerHTML = window.SoulPixel.render(p.id);
+      portrait.appendChild(seal);
+    } else {
+      seal.textContent = type.seal;
+      portrait.innerHTML = '';
+      portrait.appendChild(seal);
+    }
+
+    $('#result-type').textContent = type.name + ' · ' + p.era + ' · ' + type.line;
+    $('#result-name').textContent = p.name;
+    $('#result-alias').textContent = p.alias;
+
+    $('#result-tags').innerHTML = p.tags.map(function (tag) {
+      return '<span>' + esc(tag) + '</span>';
+    }).join('');
+
+    $('#result-quote').textContent = p.quote;
+    $('#result-traits').textContent = p.traits;
+    $('#result-reason').textContent = p.reason;
+    $('#result-edge').textContent = p.edge;
+    $('#result-egg').textContent = p.egg;
+
+    renderRadar(result.scores);
+    renderOthers(result.top);
+  }
+
+  function renderRadar(scores) {
+    var svg = $('#radar');
+    var keys = engine.DIM_KEYS;
+    var n = keys.length;
+    var cx = 170, cy = 168, R = 108;
+    var html = '';
+
+    function angleOf(i) {
+      return -Math.PI / 2 + (i * 2 * Math.PI) / n;
+    }
+
+    function pointOf(i, radius) {
+      return [
+        cx + Math.cos(angleOf(i)) * radius,
+        cy + Math.sin(angleOf(i)) * radius
+      ];
+    }
+
+    [0.25, 0.5, 0.75, 1].forEach(function (level) {
+      var pts = keys.map(function (k, i) {
+        var p = pointOf(i, R * level);
+        return p[0].toFixed(1) + ',' + p[1].toFixed(1);
+      }).join(' ');
+      html += '<polygon class="radar-grid" points="' + pts + '"></polygon>';
+    });
+
+    keys.forEach(function (k, i) {
+      var p = pointOf(i, R);
+      html += '<line class="radar-axis" x1="' + cx + '" y1="' + cy + '" x2="' +
+        p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) + '"></line>';
+    });
+
+    var dataPoints = keys.map(function (k, i) {
+      var ratio = Math.max(0.05, (scores[k] || 0) / 100);
+      return pointOf(i, R * ratio);
+    });
+
+    html += '<polygon class="radar-area" points="' + dataPoints.map(function (p) {
+      return p[0].toFixed(1) + ',' + p[1].toFixed(1);
+    }).join(' ') + '"></polygon>';
+
+    dataPoints.forEach(function (p) {
+      html += '<circle class="radar-dot" cx="' + p[0].toFixed(1) + '" cy="' +
+        p[1].toFixed(1) + '" r="3"></circle>';
+    });
+
+    keys.forEach(function (k, i) {
+      var p = pointOf(i, R + 28);
+      var anchor = Math.abs(p[0] - cx) < 8 ? 'middle' : (p[0] > cx ? 'start' : 'end');
+      html += '<text class="radar-label" x="' + p[0].toFixed(1) + '" y="' +
+        (p[1] + 4).toFixed(1) + '" text-anchor="' + anchor + '">' +
+        engine.DIM_META[i].name + '</text>';
+      html += '<text class="radar-score" x="' + p[0].toFixed(1) + '" y="' +
+        (p[1] + 18).toFixed(1) + '" text-anchor="' + anchor + '">' +
+        Math.round(scores[k]) + '</text>';
+    });
+
+    svg.innerHTML = html;
+  }
+
+  function renderOthers(top) {
+    var html = top.slice(1).map(function (item) {
+      var t = types[item.person.type];
+      return '<div class="other-card">' +
+        '<div><p class="other-name">' + esc(item.person.name) + '</p>' +
+        '<p class="other-type">' + esc(t.name) + ' · ' + esc(item.person.era) + '</p></div>' +
+        '<span class="other-sim">' + item.similarity + '<i>%</i></span>' +
+        '</div>';
+    }).join('');
+    $('#other-list').innerHTML = html;
+  }
+
+  /* ---------- 复制文案 ---------- */
+  function copyResult() {
+    if (!state.result) return;
+    var text = engine.buildShareText(state.result);
+
+    function done() { showToast('结果文案已复制'); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      ta.style.top = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      if (ok) done();
+      else showToast('复制失败，请长按选择文字');
+    }
+
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  /* ---------- 分享卡片 ---------- */
+  function isMobileLike() {
+    var ua = navigator.userAgent || '';
+    if (/Android|iPhone|iPad|iPod|Mobile|HarmonyOS|MicroMessenger/i.test(ua)) return true;
+    return navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+  }
+
+  function triggerDownload(url, filename) {
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
+
+  function dataUrlToBlob(dataUrl) {
+    var parts = dataUrl.split(',');
+    var mimeMatch = parts[0].match(/:(.*?);/);
+    var mime = mimeMatch ? mimeMatch[1] : 'image/png';
+    var binary = atob(parts[1]);
+    var bytes = new Uint8Array(binary.length);
+    for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return new Blob([bytes], { type: mime });
+  }
+
+  function openSharePreview(dataUrl, filename) {
+    var modal = $('#share-modal');
+    var img = $('#share-image');
+    var download = $('#share-download');
+    var nativeBtn = $('#share-native');
+    var tip = $('#share-tip');
+
+    img.src = dataUrl;
+    download.href = dataUrl;
+    download.download = filename;
+
+    var ua = navigator.userAgent || '';
+    if (/MicroMessenger/i.test(ua)) {
+      tip.textContent = '长按图片 → 保存图片';
+    } else if (/iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+      tip.textContent = '长按图片 → 存储到照片';
+    } else {
+      tip.textContent = '长按图片 → 保存到相册';
+    }
+
+    nativeBtn.hidden = true;
+    nativeBtn.onclick = null;
+    if (navigator.canShare && navigator.share && window.File) {
+      try {
+        var file = new File([dataUrlToBlob(dataUrl)], filename, { type: 'image/png' });
+        if (navigator.canShare({ files: [file] })) {
+          nativeBtn.hidden = false;
+          nativeBtn.onclick = function () {
+            navigator.share({ files: [file], title: '我的灵魂历史人物' }).catch(function () {});
+          };
+        }
+      } catch (err) {
+        nativeBtn.hidden = true;
+      }
+    }
+
+    modal.hidden = false;
+    document.body.classList.add('modal-open');
+    var closeBtn = $('#share-close');
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeSharePreview() {
+    var modal = $('#share-modal');
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    document.body.classList.remove('modal-open');
+    var img = $('#share-image');
+    if (img) img.removeAttribute('src');
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function wrapText(ctx, text, maxWidth) {
+    var lines = [];
+    var line = '';
+    for (var i = 0; i < text.length; i++) {
+      var test = line + text[i];
+      if (ctx.measureText(test).width > maxWidth && line) {
+        lines.push(line);
+        line = text[i];
+      } else {
+        line = test;
+      }
+    }
+    if (line) lines.push(line);
+
+    /* 避免末行只剩标点：从上一行匀几个字下来 */
+    if (lines.length > 1) {
+      var last = lines.length - 1;
+      var guard = 0;
+      while (lines[last].length < 6 && lines[last - 1].length > 8 && guard < 8) {
+        var ch = lines[last - 1].slice(-1);
+        lines[last - 1] = lines[last - 1].slice(0, -1);
+        lines[last] = ch + lines[last];
+        guard += 1;
+      }
+    }
+
+    return lines;
+  }
+
+  function drawSeal(ctx, x, y, size, char) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(-4 * Math.PI / 180);
+    ctx.fillStyle = '#b94b32';
+    ctx.fillRect(-size / 2, -size / 2, size, size);
+    ctx.strokeStyle = 'rgba(255,248,236,0.48)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(-size / 2 + 8, -size / 2 + 8, size - 16, size - 16);
+    ctx.fillStyle = '#fff8ec';
+    ctx.font = 'bold ' + Math.round(size * 0.5) + 'px "Songti SC","STSong","SimSun",serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(char, 0, 3);
+    ctx.restore();
+  }
+
+  function drawShareCard(result) {
+    if (!result) return;
+
+    var canvas = $('#share-canvas');
+    var ctx = canvas.getContext('2d');
+    var W = canvas.width, H = canvas.height;
+    var p = result.person;
+    var type = types[p.type];
+    var serif = '"Songti SC","STSong","SimSun",serif';
+    var sans = '"PingFang SC","Microsoft YaHei",sans-serif';
+
+    var bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#fdf8ee');
+    bg.addColorStop(1, '#f0e2c8');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    var glow = ctx.createRadialGradient(W / 2, 300, 0, W / 2, 300, 620);
+    glow.addColorStop(0, 'rgba(255, 210, 150, 0.55)');
+    glow.addColorStop(1, 'rgba(255, 210, 150, 0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.strokeStyle = 'rgba(120, 85, 45, 0.03)';
+    ctx.lineWidth = 1;
+    for (var y = 0; y < H; y += 6) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(W, y);
+      ctx.stroke();
+    }
+
+    ctx.strokeStyle = 'rgba(160, 120, 70, 0.42)';
+    ctx.lineWidth = 2;
+    roundRect(ctx, 46, 46, W - 92, H - 92, 6);
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(160, 120, 70, 0.16)';
+    ctx.lineWidth = 1;
+    roundRect(ctx, 62, 62, W - 124, H - 124, 4);
+    ctx.stroke();
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';
+
+    ctx.fillStyle = '#a5762e';
+    ctx.font = '24px ' + serif;
+    ctx.fillText('灵 魂 对 应 的 中 国 历 史 人 物', W / 2, 142);
+
+    /* 拼豆板 + 像素小人 */
+    ctx.fillStyle = 'rgba(255,252,245,0.78)';
+    roundRect(ctx, 438, 170, 204, 242, 12);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(160,120,70,0.26)';
+    ctx.lineWidth = 1;
+    roundRect(ctx, 438, 170, 204, 242, 12);
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(160,120,70,0.12)';
+    for (var by = 180; by <= 402; by += 10) {
+      for (var bx = 448; bx <= 632; bx += 10) {
+        ctx.beginPath();
+        ctx.arc(bx, by, 1.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    if (window.SoulPixel) {
+      window.SoulPixel.draw(ctx, p.id, 450, 182, 9);
+    }
+    drawSeal(ctx, 622, 390, 54, type.seal);
+
+    ctx.fillStyle = '#7c6751';
+    ctx.font = '27px ' + serif;
+    ctx.fillText(type.name + ' · ' + p.era + ' · ' + type.line, W / 2, 444);
+
+    ctx.fillStyle = '#3d2f23';
+    ctx.font = 'bold 118px ' + serif;
+    ctx.fillText(p.name, W / 2, 592);
+
+    ctx.fillStyle = '#9a866e';
+    ctx.font = '26px ' + serif;
+    ctx.fillText(p.alias, W / 2, 646);
+
+    ctx.strokeStyle = 'rgba(160,120,70,0.35)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(330, 690);
+    ctx.lineTo(750, 690);
+    ctx.stroke();
+
+    ctx.fillStyle = '#3d2f23';
+    ctx.font = '35px ' + serif;
+    var quoteLines = wrapText(ctx, '“' + p.quote + '”', W - 260);
+    quoteLines.forEach(function (line, i) {
+      ctx.fillText(line, W / 2, 758 + i * 58);
+    });
+
+    var quoteEnd = 758 + (quoteLines.length - 1) * 58;
+    var simLabelY = quoteEnd + 76;
+    var simValueY = simLabelY + 72;
+    var tagY = simValueY + 62;
+
+    ctx.fillStyle = '#a5762e';
+    ctx.font = '22px ' + sans;
+    ctx.fillText('灵 魂 契 合 度', W / 2, simLabelY);
+
+    ctx.fillStyle = '#b94b32';
+    ctx.font = 'bold 64px ' + serif;
+    ctx.fillText(result.similarity + '%', W / 2, simValueY);
+
+    ctx.font = '23px ' + serif;
+    ctx.fillStyle = '#7c6751';
+    ctx.fillText(p.tags.join('　·　'), W / 2, tagY);
+
+    var dims = engine.DIM_KEYS;
+    var colW = 124;
+    var boxW = 112;
+    var gap = 10;
+    var totalW = colW * (dims.length - 1) + boxW;
+    var startX = (W - totalW) / 2 + boxW / 2;
+    var dimTop = tagY + 52;
+    var dimH = 92;
+
+    dims.forEach(function (k, i) {
+      var x = startX + i * colW;
+      ctx.fillStyle = 'rgba(185,75,50,0.07)';
+      ctx.fillRect(x - boxW / 2, dimTop, boxW, dimH);
+      ctx.strokeStyle = 'rgba(160,120,70,0.28)';
+      ctx.strokeRect(x - boxW / 2, dimTop, boxW, dimH);
+      ctx.fillStyle = '#7c6751';
+      ctx.font = '20px ' + serif;
+      ctx.fillText(engine.DIM_META[i].name, x, dimTop + 33);
+      ctx.fillStyle = '#a5762e';
+      ctx.font = 'bold 27px ' + sans;
+      ctx.fillText(String(Math.round(result.scores[k])), x, dimTop + 70);
+    });
+
+    ctx.fillStyle = 'rgba(169,122,47,0.78)';
+    ctx.font = '24px ' + serif;
+    ctx.fillText('你的灵魂，自有来处', W / 2, 1218);
+
+    ctx.strokeStyle = 'rgba(160,120,70,0.25)';
+    ctx.beginPath();
+    ctx.moveTo(300, 1268);
+    ctx.lineTo(W - 300, 1268);
+    ctx.stroke();
+
+    ctx.fillStyle = '#a5762e';
+    ctx.font = '25px ' + serif;
+    ctx.fillText('测测你的灵魂对应哪位中国历史人物', W / 2, 1320);
+
+    ctx.fillStyle = '#a08a70';
+    ctx.font = '20px ' + sans;
+    var d = new Date();
+    var dateStr = d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate());
+    ctx.fillText('灵魂测测 · ' + dateStr + ' · 仅供娱乐', W / 2, 1362);
+
+    var dataUrl;
+    try {
+      dataUrl = canvas.toDataURL('image/png');
+    } catch (err) {
+      showToast('生成失败，请直接截图分享');
+      return;
+    }
+
+    if (!dataUrl || dataUrl.length < 1000) {
+      showToast('生成失败，请直接截图分享');
+      return;
+    }
+
+    var filename = '灵魂人物-' + p.name + '.png';
+    if (isMobileLike()) {
+      openSharePreview(dataUrl, filename);
+    } else {
+      triggerDownload(dataUrl, filename);
+      showToast('分享卡片已保存');
+    }
+  }
+
+  /* ---------- 事件绑定 ---------- */
+  $('#btn-start').addEventListener('click', startQuiz);
+  $('#btn-quit').addEventListener('click', function () {
+    if (advanceTimer) {
+      clearTimeout(advanceTimer);
+      advanceTimer = null;
+    }
+    state.locked = false;
+    showScreen('home');
+  });
+  $('#btn-prev').addEventListener('click', prevQuestion);
+  $('#btn-copy').addEventListener('click', copyResult);
+  $('#btn-restart').addEventListener('click', function () {
+    state.result = null;
+    state.index = 0;
+    state.answers = [];
+    document.title = '测测你的灵魂对应哪位中国历史人物';
+    showScreen('home');
+  });
+  $('#btn-share').addEventListener('click', function () { drawShareCard(state.result); });
+
+  $('#share-close').addEventListener('click', closeSharePreview);
+  $('#share-done').addEventListener('click', closeSharePreview);
+  $('#share-modal').addEventListener('click', function (e) {
+    if (e.target === this) closeSharePreview();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeSharePreview();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (!screens.quiz.classList.contains('is-active')) return;
+    var q = questions[state.index];
+    if (e.key >= '1' && e.key <= '4') {
+      var idx = Number(e.key) - 1;
+      if (idx < q.o.length) {
+        e.preventDefault();
+        choose(idx);
+      }
+    } else if (e.key === 'ArrowLeft') {
+      prevQuestion();
+    } else if (e.key === 'Enter' && state.answers[state.index] != null && !state.locked) {
+      nextQuestion();
+    }
+  });
+
+  /* 防止双击缩放造成的误触 */
+  document.addEventListener('dblclick', function (e) {
+    if (e.target.closest('.option')) e.preventDefault();
+  }, { passive: false });
+
+  state.answers = new Array(questions.length).fill(null);
+})();
+</script>
+</body>
+</html>
